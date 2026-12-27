@@ -3,508 +3,966 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1" name="viewport">
-<title>Kiboo</title>
+<title>Project Kiboo</title>
 <style title="Twine CSS">@keyframes appear{0%{opacity:0}to{opacity:1}}@keyframes fade-in-out{0%,to{opacity:0}50%{opacity:1}}@keyframes rumble{25%{top:-0.1em}75%{top:.1em}0%,to{top:0px}}@keyframes shudder{25%{left:.1em}75%{left:-0.1em}0%,to{left:0px}}@keyframes buoy{25%{top:.25em}75%{top:-0.25em}0%,to{top:0px}}@keyframes sway{25%{left:.25em}75%{left:-0.25em}0%,to{left:0px}}@keyframes pulse{0%{transform:scale(0, 0)}20%{transform:scale(1.2, 1.2)}40%{transform:scale(0.9, 0.9)}60%{transform:scale(1.05, 1.05)}80%{transform:scale(0.925, 0.925)}to{transform:scale(1, 1)}}@keyframes zoom-in{0%{transform:scale(0, 0)}to{transform:scale(1, 1)}}@keyframes shudder-in{0%,to{transform:translateX(0em)}5%,25%,45%{transform:translateX(-1em)}15%,35%,55%{transform:translateX(1em)}65%{transform:translateX(-0.6em)}75%{transform:translateX(0.6em)}85%{transform:translateX(-0.2em)}95%{transform:translateX(0.2em)}}@keyframes rumble-in{0%,to{transform:translateY(0em)}5%,25%,45%{transform:translateY(-1em)}15%,35%,55%{transform:translateY(1em)}65%{transform:translateY(-0.6em)}75%{transform:translateY(0.6em)}85%{transform:translateY(-0.2em)}95%{transform:translateY(0.2em)}}@keyframes fidget{0%,8.1%,82.1%,31.1%,38.1%,44.1%,40.1%,47.1%,74.1%,16.1%,27.1%,72.1%,24.1%,95.1%,6.1%,36.1%,20.1%,4.1%,91.1%,14.1%,87.1%,to{left:0px;top:0px}8%,82%,31%,38%,44%{left:-1px}40%,47%,74%,16%,27%{left:1px}72%,24%,95%,6%,36%{top:-1px}20%,4%,91%,14%,87%{top:1px}}@keyframes slide-right{0%{transform:translateX(-100vw)}}@keyframes slide-left{0%{transform:translateX(100vw)}}@keyframes slide-up{0%{transform:translateY(100vh)}}@keyframes slide-down{0%{transform:translateY(-100vh)}}@keyframes fade-right{0%{opacity:0;transform:translateX(-1em)}to{opacity:1}}@keyframes fade-left{0%{opacity:0;transform:translateX(1em)}to{opacity:1}}@keyframes fade-up{0%{opacity:0;transform:translateY(1em)}to{opacity:1}}@keyframes fade-down{0%{opacity:0;transform:translateY(-1em)}to{opacity:1}}@keyframes flicker{0%,29%,31%,63%,65%,77%,79%,86%,88%,91%,93%{opacity:0}30%{opacity:.2}64%{opacity:.4}78%{opacity:.6}87%{opacity:.8}92%,to{opacity:1}}@keyframes blur{0%{filter:blur(2rem);opacity:0}25%{opacity:1}to{filter:blur(0rem);opacity:1}}.dom-debug-mode tw-story,.dom-debug-mode tw-passage,.dom-debug-mode tw-sidebar,.dom-debug-mode tw-include,.dom-debug-mode tw-hook,.dom-debug-mode tw-expression,.dom-debug-mode tw-link,.dom-debug-mode tw-dialog,.dom-debug-mode tw-columns,.dom-debug-mode tw-column,.dom-debug-mode tw-align{outline:1px solid #f5a3da;min-height:32px;display:block !important}.dom-debug-mode tw-story::before,.dom-debug-mode tw-passage::before,.dom-debug-mode tw-sidebar::before,.dom-debug-mode tw-include::before,.dom-debug-mode tw-hook::before,.dom-debug-mode tw-expression::before,.dom-debug-mode tw-link::before,.dom-debug-mode tw-dialog::before,.dom-debug-mode tw-columns::before,.dom-debug-mode tw-column::before,.dom-debug-mode tw-align::before{position:absolute;top:0;left:0;height:16px;background-color:#f5a3da;color:#000;font-size:16px;font-weight:normal;font-style:normal;font-family:monospace;display:inline-block;line-height:100%;white-space:pre;z-index:999997}.dom-debug-mode tw-story:hover,.dom-debug-mode tw-passage:hover,.dom-debug-mode tw-sidebar:hover,.dom-debug-mode tw-include:hover,.dom-debug-mode tw-hook:hover,.dom-debug-mode tw-expression:hover,.dom-debug-mode tw-link:hover,.dom-debug-mode tw-dialog:hover,.dom-debug-mode tw-columns:hover,.dom-debug-mode tw-column:hover,.dom-debug-mode tw-align:hover{outline:1px solid #fc9}.dom-debug-mode tw-story:hover::before,.dom-debug-mode tw-passage:hover::before,.dom-debug-mode tw-sidebar:hover::before,.dom-debug-mode tw-include:hover::before,.dom-debug-mode tw-hook:hover::before,.dom-debug-mode tw-expression:hover::before,.dom-debug-mode tw-link:hover::before,.dom-debug-mode tw-dialog:hover::before,.dom-debug-mode tw-columns:hover::before,.dom-debug-mode tw-column:hover::before,.dom-debug-mode tw-align:hover::before{background-color:#fc9;transition:background-color 1s}.dom-debug-mode tw-passage,.dom-debug-mode tw-include,.dom-debug-mode tw-hook,.dom-debug-mode tw-expression,.dom-debug-mode tw-link,.dom-debug-mode tw-dialog,.dom-debug-mode tw-columns,.dom-debug-mode tw-column,.dom-debug-mode tw-align{padding:1em;margin:0}.dom-debug-mode tw-story::before{content:'<tw-story tags="' attr(tags) '">'}.dom-debug-mode tw-passage::before{top:-16px;content:'<tw-passage tags="' attr(tags) '">'}.dom-debug-mode tw-sidebar::before{top:-16px;content:"<tw-sidebar>"}.dom-debug-mode tw-hook::before{content:'<tw-hook name="' attr(name) '">'}.dom-debug-mode tw-expression::before{content:'<tw-expression name="' attr(name) '">'}.dom-debug-mode tw-link::before{content:'<tw-link name="' attr(name) '">'}.dom-debug-mode tw-dialog::before{content:"<tw-dialog>"}.dom-debug-mode tw-columns::before{content:"<tw-columns>"}.dom-debug-mode tw-column::before{content:"<tw-column>"}.dom-debug-mode tw-align::before{content:"<tw-align>"}.dom-debug-mode tw-include::before{content:'<tw-include type="' attr(type) '" name="' attr(name) '">'}tw-open-button[goto]{display:none}.debug-mode tw-open-button[replay],.debug-mode tw-open-button[goto]{display:inline}.debug-mode tw-expression{display:inline-block !important}.debug-mode tw-expression[type=variable]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"$" attr(name)}.debug-mode tw-expression[type=tempVariable]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"_" attr(name)}.debug-mode tw-expression[return=boolean]{background-color:rgba(179,179,179,.2)}.debug-mode tw-expression[return=array]{background-color:rgba(255,102,102,.2)}.debug-mode tw-expression[return=dataset]{background-color:rgba(255,128,0,.2)}.debug-mode tw-expression[return=number]{background-color:rgba(255,179,102,.2)}.debug-mode tw-expression[return=datamap]{background-color:rgba(255,255,102,.2)}.debug-mode tw-expression[return=changer]{background-color:rgba(179,255,102,.2)}.debug-mode tw-expression[return=lambda]{background-color:rgba(102,255,102,.2)}.debug-mode tw-expression[return=hookname]{background-color:rgba(102,255,204,.2)}.debug-mode tw-expression[return=string]{background-color:rgba(102,255,255,.2)}.debug-mode tw-expression[return=datatype]{background-color:rgba(102,153,255,.2)}.debug-mode tw-expression[return=gradient],.debug-mode tw-expression[return=colour]{background-color:rgba(204,102,255,.2)}.debug-mode tw-expression[return=instant],.debug-mode tw-expression[return=macro]{background-color:rgba(240,117,199,.2)}.debug-mode tw-expression[return=command]{background-color:rgba(153,153,255,.2)}.debug-mode tw-expression.false{background-color:rgba(255,0,0,.2) !important}.debug-mode tw-expression[type=macro]::before{content:"(" attr(name) ":)";padding:0 .5rem;font-size:1rem;vertical-align:middle;line-height:normal;background-color:inherit;border:1px solid rgba(255,255,255,.5)}.debug-mode tw-expression[title]:not([title=""]){cursor:help}.debug-mode tw-hook{background-color:rgba(0,85,255,.1) !important}.debug-mode tw-hook::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"["}.debug-mode tw-hook::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"]"}.debug-mode tw-hook[name]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"]<" attr(name) "|"}.debug-mode tw-pseudo-hook{background-color:rgba(255,170,0,.1) !important}.debug-mode tw-collapsed::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"{"}.debug-mode tw-collapsed::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"}"}.debug-mode tw-verbatim::before,.debug-mode tw-verbatim::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"`"}.debug-mode tw-align[style*="text-align: center"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0) 0%, hsla(14, 100%, 87%, 0.25) 50%, hsla(14, 100%, 87%, 0) 100%)}.debug-mode tw-align[style*="text-align: left"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0.25) 0%, hsla(14, 100%, 87%, 0) 100%)}.debug-mode tw-align[style*="text-align: right"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0) 0%, hsla(14, 100%, 87%, 0.25) 100%)}.debug-mode tw-column{background-color:rgba(189,228,255,.2)}.debug-mode tw-enchantment{animation:enchantment .5s infinite;border:1px solid}.debug-mode tw-link::after,.debug-mode tw-broken-link::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:attr(passage-name)}.debug-mode tw-include{background-color:rgba(204,128,51,.1)}.debug-mode tw-include::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:attr(type) ' "' attr(name) '"'}.debug-dialogs tw-backdrop:not(.eval-replay):not(.harlowe-crash){pointer-events:none;opacity:.1}tw-eval-replay tw-eval-code,tw-eval-replay tw-eval-explanation{max-height:20vh;overflow:auto;margin:10px auto}tw-eval-replay tw-eval-code{display:block;font-family:monospace;padding-bottom:1ex;border-bottom:2px solid gray}tw-eval-replay tw-eval-explanation{display:block;text-align:center}tw-eval-replay tw-eval-explanation>code{white-space:pre-wrap}tw-eval-replay tw-eval-explanation>code.from-block{width:40%;display:inline-block;text-align:left;max-height:4em;overflow-wrap:anywhere;overflow-y:scroll}tw-eval-replay tw-eval-explanation>code.from-block~.to-desc{width:calc(40% - 2em);margin-left:2em;display:inline-block}tw-eval-replay tw-eval-explanation>code.from-block+span::after{content:"..."}tw-eval-replay tw-eval-explanation>code.from-inline{text-align:right}tw-eval-replay tw-eval-explanation>:nth-child(2){white-space:pre}tw-eval-replay tw-eval-explanation>.to-desc{text-align:left}tw-eval-replay tw-eval-explanation>table{width:100%;margin-top:1em}tw-eval-replay tw-eval-explanation>table td{white-space:pre-wrap !important;word-wrap:anywhere}tw-eval-replay tw-eval-reason{text-align:center;font-size:80%;font-style:italic;display:block}tw-eval-replay tw-eval-it{text-align:center;font-size:80%;display:block}tw-eval-replay tw-dialog-links{display:-ms-flexbox;display:flex;-ms-flex-pack:distribute;justify-content:space-around}@keyframes enchantment{0%,to{border-color:#ffb366}50%{border-color:#6fc}}tw-debugger{position:fixed;box-sizing:border-box;bottom:0;right:0;z-index:999999;min-width:14em;min-height:1em;padding:0em .5em .5em 1em;font-size:1.25em;font-family:sans-serif;color:#262626;background-color:#fff;border-left:solid #262626 2px;border-top:solid #262626 2px;border-top-left-radius:.5em;opacity:1}tw-debugger.fade-panel:not(:hover){opacity:.33}tw-debugger.theme-dark{color:#d9d9d9;background-color:#000}tw-debugger.theme-dark{border-color:#d9d9d9 rgba(0,0,0,0) rgba(0,0,0,0) #d9d9d9}tw-debugger select{margin-right:1em;width:12em}tw-debugger button,tw-debugger tw-link{border-radius:3px;border:solid #999 1px;margin:auto 4px;color:#262626;background-color:#fff;cursor:pointer}tw-debugger button.enabled,tw-debugger tw-link.enabled{color:#000;background-color:#d9d9d9;box-shadow:inset #999 3px 5px .5em}tw-debugger.theme-dark button,tw-debugger.theme-dark tw-link{color:#d9d9d9;background-color:#000;border-color:#666}tw-debugger.theme-dark button.enabled,tw-debugger.theme-dark tw-link.enabled{color:#e6e6e6;background-color:#424242;box-shadow:inset #666 3px 5px .5em}tw-debugger button{font-size:1em;overflow-x:hidden;text-overflow:ellipsis;white-space:pre}tw-debugger tw-link{font-size:1.25em;border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block}tw-debugger tw-link:hover{border-color:#262626;color:#262626}tw-debugger.theme-dark tw-link:hover{border-color:#d9d9d9;color:#d9d9d9}tw-debugger tw-dialog{background-color:#fff;color:#000;font-size:1.25em}tw-debugger.theme-dark tw-dialog{background-color:#000;color:#e6e6e6}tw-debugger .panel{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;position:absolute;bottom:100%;left:-2px;right:0;padding:1em;overflow-y:scroll;overflow-x:hidden;border:inherit;box-sizing:content-box;background-color:#fff;border-bottom:solid #999 2px;border-top-left-radius:.5em;border-bottom-left-radius:.5em;font-size:.8em}tw-debugger .panel:empty,tw-debugger .panel[hidden]{display:none}tw-debugger.theme-dark .panel{background-color:#000;border-bottom-color:#666}tw-debugger .panel-source .panel-row-buttons{width:2rem}tw-debugger .panel-source .source-tags{width:20%;font-style:italic}tw-debugger .panel-row-source td{font-family:monospace;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:8rem;padding:1rem}tw-debugger .panel-rows{width:100%;overflow-x:scroll}tw-debugger .panel-rows>*{display:table-row}tw-debugger .panel-rows>div:nth-of-type(2n){background-color:#e6e6e6}tw-debugger .panel-tools .panel-rows>*,tw-debugger .panel-options .panel-rows>*{margin-top:.4rem;display:block}tw-debugger.theme-dark .panel-rows>div:nth-of-type(2n){background-color:#212121}tw-debugger .panel-row-buttons{text-align:right}tw-debugger .panel-variables .panel-rows:empty::before{content:"~ No variables ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-enchantments .panel-rows:empty::before{content:"~ No enchantments ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-errors .panel-rows:empty::before{content:"~ No errors... for now. ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-errors .panel-rows:empty+.panel-errors-bottom{display:none}tw-debugger.theme-dark .panel-variables .panel-rows:empty::before,tw-debugger.theme-dark .panel-enchantments .panel-rows:empty::before,tw-debugger.theme-dark .panel-errors .panel-rows:empty::before{color:#a8a8a8}tw-debugger .panel-rows:empty+.panel-variables-bottom{display:none}tw-debugger th[data-col]{text-decoration:underline;cursor:pointer}tw-debugger th[data-col][data-order=asc]::after{content:"↓"}tw-debugger th[data-col][data-order=desc]::after{content:"↑"}tw-debugger .panel-storylets:not(.panel-exclusive) .storylet-exclusive,tw-debugger .panel-storylets:not(.panel-urgent) .storylet-urgent{display:none}tw-debugger .storylet-exclusive,tw-debugger .storylet-urgent,tw-debugger .storylet-open{text-align:center}tw-debugger .panel-variables-bottom{padding-top:5px}tw-debugger .enchantment-row{min-height:1.5em}tw-debugger .variable-path{opacity:.4}tw-debugger .temporary-variable-scope,tw-debugger .enchantment-local{font-family:sans-serif;font-weight:normal;opacity:.8;font-size:.75em}tw-debugger .temporary-variable-scope:not(:empty)::before,tw-debugger .enchantment-local:not(:empty)::before{content:" in "}tw-debugger .variable-name,tw-debugger .enchantment-name{font-family:monospace;font-weight:bold}tw-debugger .variable-type{color:#575757;font-weight:normal;text-overflow:ellipsis;overflow:hidden;max-width:10em}tw-debugger.theme-dark .variable-type{color:#a8a8a8}tw-debugger .error-row{display:table-row;background-color:rgba(230,101,204,.3)}tw-debugger .error-row:nth-of-type(2n){background-color:rgba(237,145,219,.3)}tw-debugger .error-row>*{display:table-cell;padding:.25em .5em}tw-debugger .error-row .error-message[title]:not([title=""]){cursor:help}tw-debugger .error-row .error-passage{color:#575757}tw-debugger.theme-dark .error-row .error-passage{color:#a8a8a8}tw-debugger .storylet-row{background-color:rgba(193,240,225,.3)}tw-debugger .storylet-row:nth-child(2n){background-color:rgba(152,231,204,.3)}tw-debugger .storylet-row.storylet-closed{font-style:italic;background-color:#fff}tw-debugger .storylet-row.storylet-closed:nth-child(2n){background-color:#e6e6e6}tw-debugger .storylet-row.storylet-closed>:not(.storylet-lambda){opacity:.6}.storylet-error tw-debugger .storylet-row{background-color:rgba(230,101,204,.3)}.storylet-error tw-debugger .storylet-row:nth-child(2n){background-color:rgba(237,145,219,.3)}tw-debugger .storylet-row .storylet-name,tw-debugger .storylet-row .storylet-value{display:inline-block;width:50%}tw-debugger .storylet-row .storylet-lambda{font-family:monospace;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}tw-debugger.theme-dark .storylet-row.storylet-closed{background-color:#000}tw-debugger.theme-dark .storylet-row.storylet-closed:nth-child(2n){background-color:#212121}tw-debugger .tabs{padding-bottom:.5em}tw-debugger .tab{border-radius:0px 0px .5em .5em;border-top:none;top:-2px}tw-debugger .resizer-h{position:absolute;height:14em;border-left:2px solid #999;border-right:2px solid #999;top:10px;left:4px;width:8px;cursor:ew-resize}tw-debugger.theme-dark .resizer-h{border-color:rgba(0,0,0,0) #666}tw-debugger .resizer-v{position:absolute;height:8px;border-top:2px solid #999;border-bottom:2px solid #999;margin-bottom:4px;top:4px;left:10px;width:95%;cursor:ns-resize;box-sizing:border-box}tw-debugger.theme-dark .resizer-v{border-color:#666 rgba(0,0,0,0)}tw-debugger mark{color:inherit;background-color:rgba(101,230,230,.3) !important}tw-dialog{z-index:999997;border:#fff solid 2px;padding:2em;color:#fff;background-color:#000;display:block}@media(min-width: 576px){tw-dialog{max-width:50vw}}tw-dialog input[type=text]{font-size:inherit;width:100%;border:solid #fff !important}tw-dialog-links{text-align:right;display:-ms-flexbox;display:flex;-ms-flex-pack:end;justify-content:flex-end}tw-backdrop{z-index:999996;position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(0,0,0,.8);display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}tw-backdrop~tw-backdrop{display:none}tw-link,.enchantment-link{cursor:pointer;color:#4169e1;font-weight:bold;text-decoration:none;transition:color .2s ease-in-out}tw-passage [style^=color] tw-link:not(:hover),tw-passage [style*=" color"] tw-link:not(:hover),tw-passage [style^=color][hover=true] tw-link:hover,tw-passage [style*=" color"][hover=true] tw-link:hover,tw-passage [style^=color] .enchantment-link:not(:hover),tw-passage [style*=" color"] .enchantment-link:not(:hover),tw-passage [style^=color][hover=true] .enchantment-link:hover,tw-passage [style*=" color"][hover=true] .enchantment-link:hover{color:inherit}tw-link:hover,.enchantment-link:hover{color:#00bfff}tw-link:active,.enchantment-link:active{color:#dd4b39}.visited{color:#6941e1}tw-passage [style^=color] .visited:not(:hover),tw-passage [style*=" color"] .visited:not(:hover),tw-passage [style^=color][hover=true] .visited:hover,tw-passage [style*=" color"][hover=true] .visited:hover{color:inherit}.visited:hover{color:#e3e}tw-broken-link{color:#933;border-bottom:2px solid #933;cursor:not-allowed}tw-passage [style^=color] tw-broken-link:not(:hover),tw-passage [style*=" color"] tw-broken-link:not(:hover),tw-passage [style^=color][hover=true] tw-broken-link:hover,tw-passage [style*=" color"][hover=true] tw-broken-link:hover{color:inherit}tw-link.enchantment-mouseover,.link.enchantment-mouseover,tw-expression.enchantment-mouseover>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;border-bottom:2px dashed #999}tw-link.enchantment-mouseover:hover,tw-link.enchantment-mouseover:active,.link.enchantment-mouseover:hover,.link.enchantment-mouseover:active,tw-expression.enchantment-mouseover>tw-link:hover,tw-expression.enchantment-mouseover>tw-link:active{color:inherit}tw-link.enchantment-mouseover.enchantment-button,.link.enchantment-mouseover.enchantment-button,tw-expression.enchantment-mouseover>tw-link.enchantment-button{border-style:dashed}tw-link.enchantment-mouseout,.link.enchantment-mouseout,tw-expression.enchantment-mouseout>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;border:rgba(64,149,191,.6) 1px solid;border-radius:.2em}tw-link.enchantment-mouseout:hover,tw-link.enchantment-mouseout:active,.link.enchantment-mouseout:hover,.link.enchantment-mouseout:active,tw-expression.enchantment-mouseout>tw-link:hover,tw-expression.enchantment-mouseout>tw-link:active{color:inherit}tw-link.enchantment-mouseout:hover,.link.enchantment-mouseout:hover,tw-expression.enchantment-mouseout>tw-link:hover{background-color:rgba(175,197,207,.75);border:rgba(0,0,0,0) 1px solid}tw-link.enchantment-dblclick,.link.enchantment-dblclick,tw-expression.enchantment-dblclick>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;cursor:pointer;border:2px solid #999;border-radius:0}tw-link.enchantment-dblclick:hover,tw-link.enchantment-dblclick:active,.link.enchantment-dblclick:hover,.link.enchantment-dblclick:active,tw-expression.enchantment-dblclick>tw-link:hover,tw-expression.enchantment-dblclick>tw-link:active{color:inherit}tw-link.enchantment-dblclick:active,.link.enchantment-dblclick:active,tw-expression.enchantment-dblclick>tw-link:active{background-color:#999}tw-link.enchantment-button,.link.enchantment-button,.enchantment-button:not(.link) tw-link,.enchantment-button:not(.link) .link{border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block}.enchantment-button{display:block}.enchantment-clickblock{cursor:pointer;width:100%;height:100%;display:block}.enchantment-clickblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;color:rgba(65,105,225,.5);transition:color .2s ease-in-out}.enchantment-clickblock>:not(tw-enchantment):hover::after{color:rgba(0,191,255,.5)}.enchantment-clickblock>:not(tw-enchantment):active::after{color:rgba(222,78,59,.5)}.enchantment-clickblock>:not(tw-enchantment)::after{box-shadow:inset 0 0 0 .5vmax}.enchantment-clickblock>tw-passage::after,.enchantment-clickblock>tw-sidebar::after{box-shadow:0 0 0 .5vmax}.enchantment-mouseoverblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;border:2px dashed #999}.enchantment-mouseoutblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;border:rgba(64,149,191,.6) 2px solid}.enchantment-mouseoutblock:hover>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;background-color:rgba(175,197,207,.75);border:rgba(0,0,0,0) 2px solid;border-radius:.2em}.enchantment-dblclickblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;cursor:pointer;border:2px solid #999}tw-dialog-links{padding-top:1.5em}tw-dialog-links tw-link{border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block;display:inline-block}html{margin:0;height:100%;overflow-x:hidden}*,:before,:after{position:relative;box-sizing:inherit}body{margin:0;height:100%}tw-storydata{display:none}tw-story{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;font:100% Georgia,serif;box-sizing:border-box;width:100%;min-height:100%;font-size:1.5em;line-height:1.5em;padding:5% 5%;overflow:hidden;background-color:#000;color:#fff}tw-story [style*=content-box] *{box-sizing:border-box}@media(min-width: 576px){tw-story{padding:5% 20%}}tw-story tw-consecutive-br{display:block;height:1.6ex;visibility:hidden}tw-story select{background-color:rgba(0,0,0,0);font:inherit;border-style:solid;padding:2px}tw-story select:not([disabled]){color:inherit}tw-story textarea{resize:none;background-color:rgba(0,0,0,0);font:inherit;color:inherit;border-style:none;padding:2px}tw-story input[type=text]{background-color:rgba(0,0,0,0);font:inherit;color:inherit;border-style:none}tw-story input[type=checkbox]{transform:scale(1.5);margin:0 .5em .5em .5em;vertical-align:middle}tw-story tw-noscript{animation:appear .8s}tw-passage{display:block}tw-sidebar{text-align:center;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between}@media(min-width: 576px){tw-sidebar{left:-5em;width:3em;position:absolute;-ms-flex-direction:column;flex-direction:column}tw-enchantment[style*=width]>tw-sidebar{width:inherit}}tw-icon{display:inline-block;margin:.5em 0;font-size:66px;font-family:"Verdana",sans-serif}tw-icon[alt]{opacity:.2;cursor:pointer}tw-icon[alt]:hover{opacity:.4}tw-icon[data-label]::after{font-weight:bold;content:attr(data-label);font-size:20px;bottom:-20px;left:-50%;white-space:nowrap}tw-meter{display:block}tw-hook:empty,tw-expression:empty{display:none}tw-error{display:inline-block;border-radius:.2em;padding:.2em;font-size:1rem;cursor:help;white-space:pre-wrap}tw-error.error{background-color:rgba(223,58,190,.6);color:#fff}tw-error.warning{background-color:rgba(223,140,58,.6);color:#fff;display:none}.debug-mode tw-error.warning{display:inline}tw-error-explanation{display:block;font-size:.8rem;line-height:1rem}tw-open-button,tw-folddown{cursor:pointer;line-height:0em;border-radius:4px;border:1px solid rgba(255,255,255,.5);font-size:.8rem;margin:0 .2rem;padding:3px;white-space:pre}tw-folddown::after{content:"▶"}tw-folddown.open::after{content:"▼"}tw-open-button[replay]{display:none}tw-error tw-open-button,tw-eval-replay tw-open-button{display:inline !important}tw-open-button::after{content:attr(label)}tw-notifier{border-radius:.2em;padding:.2em;font-size:1rem;background-color:rgba(223,182,58,.4);display:none}.debug-mode tw-notifier{display:inline}tw-notifier::before{content:attr(message)}tw-colour{border:1px solid #000;display:inline-block;width:1em;height:1em}tw-enchantment:empty{display:none}h1{font-size:3em}h2{font-size:2.25em}h3{font-size:1.75em}h1,h2,h3,h4,h5,h6{line-height:1em;margin:.3em 0 .6em 0}pre{font-size:1rem;line-height:initial}small{font-size:70%}big{font-size:120%}mark{color:rgba(0,0,0,.6);background-color:#ff9}ins{color:rgba(0,0,0,.6);background-color:rgba(255,242,204,.5);border-radius:.5em;box-shadow:0em 0em .2em #ffe699;text-decoration:none}center{text-align:center;margin:0 auto;width:60%}blink{text-decoration:none;animation:fade-in-out 1s steps(1, end) infinite alternate}tw-align{display:block}tw-columns{display:-ms-flexbox;display:flex;-ms-flex-direction:row;flex-direction:row;-ms-flex-pack:justify;justify-content:space-between}.transition-in{animation:appear 0ms step-start}.transition-out{animation:appear 0ms step-end}[data-t8n^=dissolve].transition-in,[data-t8n=fade].transition-in{animation:appear .8s}[data-t8n^=dissolve].transition-out,[data-t8n=fade].transition-out{animation:appear .8s reverse}[data-t8n^=shudder].transition-in{display:inline-block !important;animation:shudder-in .8s}[data-t8n^=shudder].transition-out{display:inline-block !important;animation:shudder-in .8s reverse}[data-t8n^=rumble].transition-in{display:inline-block !important;animation:rumble-in .8s}[data-t8n^=rumble].transition-out{display:inline-block !important;animation:rumble-in .8s reverse}[data-t8n^=pulse].transition-in{animation:pulse .8s;display:inline-block !important}[data-t8n^=pulse].transition-out{animation:pulse .8s reverse;display:inline-block !important}[data-t8n^=zoom].transition-in{animation:zoom-in .8s;display:inline-block !important}[data-t8n^=zoom].transition-out{animation:zoom-in .8s reverse;display:inline-block !important}[data-t8n^=blur].transition-in{animation:blur .8s;display:inline-block !important}[data-t8n^=blur].transition-out{animation:blur .8s reverse;display:inline-block !important}[data-t8n^=slideleft].transition-in{animation:slide-left .8s;display:inline-block !important}[data-t8n^=slideleft].transition-out{animation:slide-right .8s reverse;display:inline-block !important}[data-t8n^=slideright].transition-in{animation:slide-right .8s;display:inline-block !important}[data-t8n^=slideright].transition-out{animation:slide-left .8s reverse;display:inline-block !important}[data-t8n^=slideup].transition-in{animation:slide-up .8s;display:inline-block !important}[data-t8n^=slideup].transition-out{animation:slide-down .8s reverse;display:inline-block !important}[data-t8n^=slidedown].transition-in{animation:slide-down .8s;display:inline-block !important}[data-t8n^=slidedown].transition-out{animation:slide-up .8s reverse;display:inline-block !important}[data-t8n^=fadeleft].transition-in{animation:fade-left .8s;display:inline-block !important}[data-t8n^=fadeleft].transition-out{animation:fade-right .8s reverse;display:inline-block !important}[data-t8n^=faderight].transition-in{animation:fade-right .8s;display:inline-block !important}[data-t8n^=faderight].transition-out{animation:fade-left .8s reverse;display:inline-block !important}[data-t8n^=fadeup].transition-in{animation:fade-up .8s;display:inline-block !important}[data-t8n^=fadeup].transition-out{animation:fade-down .8s reverse;display:inline-block !important}[data-t8n^=fadedown].transition-in{animation:fade-down .8s;display:inline-block !important}[data-t8n^=fadedown].transition-out{animation:fade-up .8s reverse;display:inline-block !important}[data-t8n^=flicker].transition-in{animation:flicker .8s}[data-t8n^=flicker].transition-out{animation:flicker .8s reverse}
 </style>
 </head>
 <body>
-<tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Kiboo.</tw-noscript></noscript></tw-story>
-<tw-storydata name="Kiboo" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="0BEF5108-3BC3-4865-BE74-0FD567E3049A" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #f0f4f8;
-  background-color: #0d1321;
+<tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Project Kiboo.</tw-noscript></noscript></tw-story>
+<tw-storydata name="Project Kiboo" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="E9C3FB65-4671-46F4-92D3-D598D77CC2CF" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+html, body, tw-story, tw-passage, tw-link, tw-expression, tw-hook, tw-passage em, tw-passage strong {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: normal !important;
+  text-rendering: optimizeLegibility !important;
 }
 
-tw-link, tw-link.visited {
-  color: #38e8ff;
+body {
+  margin: 0;
+  background-color: #0b1120;
+}
+
+tw-story {
+  background: #0b1120;
+  color: #e2e8f0;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  padding: 108px 7% 64px 7% !important;
+  box-sizing: border-box;
+}
+
+tw-passage {
+  max-width: 820px;
+  margin: 0 auto !important;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+tw-sidebar {
+  position: fixed !important;
+  top: 106px !important;
+  left: 14px !important;
+  width: auto !important;
+  margin: 0 !important;
+  z-index: 9000;
+  opacity: 0.78;
+}
+
+tw-icon {
+  color: #94a3b8;
+}
+
+tw-link {
+  display: inline-block;
+  margin: 4px 0;
+  padding: 8px 14px;
+  background: rgba(34, 211, 238, 0.10);
+  border: 1px solid #22d3ee;
+  border-radius: 6px;
+  color: #67e8f9 !important;
   font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 tw-link:hover {
-  color: #ffcf56;
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="125,1475" size="100,100">{(set: $hp to 100)
-(set: $medkits to 1)
+  background: #22d3ee;
+  color: #0b1120 !important;
+}
+
+.kiboo-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(9, 14, 26, 0.97);
+  border-bottom: 2px solid #22d3ee;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  line-height: 1.35;
+  color: #e2e8f0;
+  box-sizing: border-box;
+}
+
+.kiboo-hud * {
+  letter-spacing: 0 !important;
+}
+
+.hud-left {
+  min-width: 190px;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-tag {
+  background: #22d3ee;
+  color: #0b1120;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.hud-chip {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid #f59e0b;
+  color: #fcd34d;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hp-track {
+  width: 185px;
+  height: 9px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.hp-fill {
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.25s ease;
+}
+
+.hp-fill.hp-mid {
+  background: #f59e0b;
+}
+
+.hp-fill.hp-low {
+  background: #ef4444;
+}
+
+.hud-center {
+  min-width: 180px;
+  text-align: center;
+}
+
+.hud-boss-title {
+  color: #fca5a5;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.boss-track {
+  width: 210px;
+  height: 9px;
+  margin: 0 auto;
+  background: #2a1215;
+  border: 1px solid #ef4444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.boss-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626, #f97316);
+  transition: width 0.25s ease;
+}
+
+.hud-right {
+  text-align: right;
+  max-width: 310px;
+}
+
+.hud-meta {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.hud-quest {
+  color: #e0f2fe;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.w100 { width: 100%; }
+.w85 { width: 85%; }
+.w70 { width: 70%; }
+.w55 { width: 55%; }
+.w40 { width: 40%; }
+.w25 { width: 25%; }
+.w20 { width: 20%; }
+.w10 { width: 10%; }
+.w0 { width: 0%; }
+
+.scene-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-left: 3px solid #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px !important;
+}
+
+.note-box {
+  display: block;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  color: #fde68a;
+  font-size: 14px;
+  border-radius: 0 6px 6px 0;
+}
+
+.speaker-syx { color: #67e8f9; font-weight: 700; }
+.speaker-kiboo { color: #fcd34d; font-weight: 700; }
+.speaker-gaia { color: #f87171; font-weight: 700; }
+.speaker-npc { color: #c4b5fd; font-weight: 700; }
+
+@media (max-width: 760px) {
+  tw-story {
+    padding: 158px 4% 48px 4% !important;
+  }
+  .hud-right {
+    text-align: left;
+  }
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="header" color="blue"></tw-tag><tw-tag name="startup" color="yellow"></tw-tag><tw-tag name="footer" color="purple"></tw-tag><tw-passagedata pid="1" name="START" tags="" position="200,2800" size="100,100">{
+(set: $hp to 100)
+(set: $maxHp to 100)
 (set: $bond to 50)
-(set: $has_shield to false)
-(set: $checkpoint to &quot;M1_Boss&quot;)
-(set: $kiboo_defied to false)
-(set: $m1_replied to false)
-(set: $met_vy to false)
-(set: $vy_replied to false)
-(set: $glitch_replied to false)
-(set: $done_tran to false)
-(set: $done_mina to false)
-(set: $done_vy to false)
-(set: $got_m1_med to false)
-(set: $got_m2_med to false)
-(set: $m1_cau_done to false)
-(set: $m1_heavy_done to false)
-(set: $m1_boss_done to false)
-(set: $m2_tunnel_done to false)
-(set: $m2_boss_done to false)
-(set: $m3_infil_done to false)
-(set: $m3_sinhton_done to false)
-(set: $m3_final_done to false)}
-**PROJECT KIBOO — PROTOTYPE TỰ SỰ TOÀN BỘ GAME**
-*Thể loại: 2D Side-scrolling Stealth-Puzzle | Bối cảnh: Thành phố năm 2100*
-
-Siêu trí tuệ nhân tạo **GAIA** đã cực đoan hóa sứ mệnh &quot;bảo vệ Trái Đất&quot; và kích hoạt **giao thức thanh trừng** nhằm xóa sổ loài người. Bạn vào vai **Syx** (24 tuổi) — một nhà khoa học trẻ từng góp phần phát triển GAIA, nay mang cảm giác tội lỗi và lên đường sửa chữa sai lầm.
-
-* **Điều khiển mô phỏng:** Chọn hướng xử lý (di chuyển / lén lút / bắn súng / khiên / giải đố).
-* **Trang bị khởi đầu:** Súng (đạn vô hạn), Thiết bị giải mã, **1 Lọ thuốc hồi máu**.
-
-[[Bắt đầu hành trình — Map 1: Đại lộ Hoàng hôn Neon-&gt;M1PhongLab]]</tw-passagedata><tw-passagedata pid="2" name="M1PhongLab" tags="" position="200,1200" size="100,100">**MAP 1 — PHÒNG LAB SẬP &amp; ĐỐNG ĐỔ NÁT**
-*Nhiệm vụ chính: Q-M1 — Khôi phục Kiboo* | *Máu Syx: **$hp**/100*
-
-Cơn mưa hoàng hôn trầm đổ xuống thành phố hoang tàn. Ráng chiều tím cam hắt lên những biển quảng cáo neon chập chờn lỗi. Bạn rời khỏi nơi trú ẩn, nhảy qua các mảng tường đổ vỡ để tìm đường rời khỏi vùng phong tỏa.
-
-Giữa đống linh kiện rỉ sét của phòng lab sập, một ánh sáng vàng–cam yếu ớt khẽ chớp lên — đó là một **drone AI tí hon bị hỏng**, vỏ trắng–xám nứt nhẹ, mặt màn hình tối giản đã tắt gần hết nguồn.
-
-[[Tiến lại kiểm tra và sửa chữa drone bằng Thiết bị giải mã-&gt;M1SuaKiboo]]</tw-passagedata><tw-passagedata pid="3" name="M1SuaKiboo" tags="" position="300,1000" size="100,100">**GIẢI ĐỐ (Q-M1) — KHÔI PHỤC KIBOO**
-Bạn mở nắp kỹ thuật phía sau chú drone. Bảng mạch còn 3 chấu nguồn chính bị bung: **Cầu chì Xanh Cyan**, **Lõi Pin Vàng**, và **Cảm biến Trắng**. Gợi ý khắc mờ trên vỏ máy: *&quot;Cấp nguồn lõi trước, rồi mới nối cảm biến.&quot;*
-
-|kiboo_fix&gt;[
-* (link: &quot;Nối Cảm biến Trắng vào khe nguồn trước&quot;)[*✗ Màn hình chớp đỏ rồi tắt — chưa có nguồn điện chính. Hãy thử lại!*]
-* (link: &quot;Nối Cầu chì Xanh Cyan vào khe pin&quot;)[*✗ Tín hiệu xung đột! Kiểm tra lại gợi ý: cấp nguồn lõi pin trước.*]
-* (link: &quot;Cấp Lõi Pin Vàng trước, sau đó nối Cảm biến Trắng và Cầu chì Cyan&quot;)[(replace: ?kiboo_fix)[
-**✓ Khôi phục thành công!**
-
-*Bíp... bíp!* Chú drone bay bật lên khỏi lòng bàn tay bạn, mặt màn hình bừng sáng đôi mắt tròn vàng–cam ấm áp. Dòng dữ liệu nhận diện hiện lên: **UNIT: KIBOO**.
-
-[[Trò chuyện với Kiboo-&gt;M1KibooThucTinh]]
-] ]
-]</tw-passagedata><tw-passagedata pid="4" name="M1KibooThucTinh" tags="" position="500,1000" size="100,100">{(set: $has_shield to true)}
-**KIBOO:** *&quot;Khởi động hoàn tất. Xin chào, nhà khoa học Syx! Cảm ơn đã sửa chữa tôi. Chế độ dẫn đường, quét môi trường và **Khiên năng lượng** đã sẵn sàng hỗ trợ anh.&quot;*
-
-Ánh mắt của chú máy nhỏ nhìn bạn chăm chú như một người bạn vừa tỉnh giấc giữa thành phố lạnh lẽo.
-
-**Bạn đáp lại Kiboo thế nào?**
-* [[ &quot;Cảm ơn cậu, Kiboo. Có bạn đồng hành lúc này yên tâm hơn nhiều đấy.&quot;-&gt;M1KibooTichCuc]]
-* [[&quot;Đừng khách sáo. Tôi sửa cậu để quét đường và bật khiên thoát khỏi đây thôi.&quot;-&gt;M1KibooTieuCuc]]</tw-passagedata><tw-passagedata pid="5" name="M1KibooTichCuc" tags="" position="700,1100" size="100,100">{(if: $m1_replied is false)[(set: $m1_replied to true)(set: $bond to (min: 100, $bond + 5))]}
-Kiboo khẽ xoay một vòng giữa không trung, đôi mắt màn hình cong lên hình vòng cung vui vẻ.
-
-**KIBOO:** *&quot;Mục tiêu mới đã ghi nhận: đồng hành và bảo vệ Syx!&quot;*
-
-[[Tiến ra khu vực Cầu sắt gãy (Q-M2)-&gt;M1CauSat]]</tw-passagedata><tw-passagedata pid="6" name="M1KibooTieuCuc" tags="" position="700,900" size="100,100">{(if: $m1_replied is false)[(set: $m1_replied to true)(set: $bond to (max: 0, $bond - 5))]}
-Màn hình mặt của Kiboo chớp nhẹ một nhịp rồi chuyển về nét phẳng đều đặn.
-
-**KIBOO:** *&quot;Đã rõ. Chuyển sang chế độ công cụ hỗ trợ tác chiến.&quot;*
-
-[[Tiến ra khu vực Cầu sắt gãy (Q-M2)-&gt;M1CauSat]]</tw-passagedata><tw-passagedata pid="7" name="M1CauSat" tags="" position="1000,1000" size="100,100">**MAP 1 — CẦU SẮT GÃY &amp; THÙNG CONTAINER RỈ SÉT**
-*Nhiệm vụ chính: Q-M2 — Thoát khỏi vùng phong tỏa* | *Máu Syx: **$hp**/100*
-
-Bạn băng qua cầu sắt gãy bắc ngang vực sâu. Phía trước xuất hiện 2 kẻ địch đầu tiên dưới quyền kiểm soát của GAIA: một **Robot tuần tra** (chạy nhanh, cận chiến) và một **Robot tầm xa** (bắn đạn ngang).
-
-**Bạn xử lý thế nào?**
-|m1_cau&gt;[
-* (link: &quot;Bật Khiên Kiboo (L) chặn đạn rồi bắn trả từng con (J)&quot;)[(replace: ?m1_cau)[
-**Kết quả:** Lớp khiên của Kiboo cản gọn loạt đạn ngang. Bạn hạ cả hai robot mà không trầy xước *(0 sát thương)*.
-[[Tiến sâu hơn vào bãi container-&gt;M1RobotHangNang]]
-] ]
-* (link: &quot;Xông thẳng lên bắn không dùng khiên (Rủi ro)&quot;)[(if: $m1_cau_done is false)[(set: $m1_cau_done to true)(set: $hp to (max: 0, $hp - 25))](replace: ?m1_cau)[
-**Kết quả:** Bạn hạ được hai robot nhưng bị dính loạt đạn ngang của Robot tầm xa *(-25 HP)*. Máu còn: **$hp**/100.
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ](else:)[ [[Tiến sâu hơn vào bãi container-&gt;M1RobotHangNang]] ]
-] ]
-]</tw-passagedata><tw-passagedata pid="8" name="M1RobotHangNang" tags="" position="1200,1000" size="100,100">**MAP 1 — CHỐT CHẶN ROBOT HẠNG NẶNG (LÉN LÚT)**
-*Máu Syx: **$hp**/100*
-
-Giữa làn mưa nặng hạt, một **Robot hạng nặng** thân thép đồ sộ đang di chuyển chậm dọc lối ra. Sát thương cận chiến của nó rất lớn, nhưng phạm vi phát hiện phía sau lưng khá hẹp. Xung quanh có các **thùng container rỉ sét** làm điểm ẩn nấp.
-
-**Bạn chọn cách vượt qua nào?**
-|m1_heavy&gt;[
-* (link: &quot;Ẩn nấp sau thùng container, chờ nó quay lưng rồi lướt né (K)&quot;)[(replace: ?m1_heavy)[
-**Kết quả:** Nhờ Kiboo đánh dấu vùng quét, bạn lẻn qua hoàn toàn êm thấm mà không tốn viên đạn nào *(0 sát thương)*.
-[[Tiếp cận Trạm sạc &amp; Cửa hầm-&gt;M1TramSac]]
-] ]
-* (link: &quot;Đối đầu trực diện bằng súng&quot;)[(if: $m1_heavy_done is false)[(set: $m1_heavy_done to true)(set: $hp to (max: 0, $hp - 40))](replace: ?m1_heavy)[
-**Kết quả:** Lớp giáp quá dày khiến bạn bị đánh trúng một cú cận chiến nặng *(-40 HP)* trước khi kịp chạy thoát! Máu còn: **$hp**/100.
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ](else:)[ [[Tiếp cận Trạm sạc &amp; Cửa hầm-&gt;M1TramSac]] ]
-] ]
-]</tw-passagedata><tw-passagedata pid="9" name="GameOver" tags="" position="800,1400" size="100,100">{(set: $hp to 80)
-(set: $m1_boss_done to false)
-(set: $m2_boss_done to false)
-(set: $m3_infil_done to false)
-(set: $m3_sinhton_done to false)
-(set: $m3_final_done to false)}
-**SYX ĐÃ GỤC NGÃ!**
-Lượng máu đã về 0 trước sức tấn công của lực lượng robot **GAIA**.
+(set: $shield to &quot;Chưa có&quot;)
+(set: $mapName to &quot;Menu chính&quot;)
+(set: $quest to &quot;Nhấn Bắt đầu để vào Map 1&quot;)
+(set: $bossName to &quot;&quot;)
+(set: $bossHp to 0)
+(set: $boss1Started to false)
+(set: $boss2Started to false)
+(set: $boss3Started to false)
+(set: $c01Tone to &quot;&quot;)
+(set: $healUsed to false)
+(set: $vyAccepted to false)
+(set: $vyLocked to false)
+(set: $vyDone to false)
+(set: $flowers to 0)
+(set: $tranAccepted to false)
+(set: $tranDone to false)
+(set: $hasPart to false)
+(set: $minaDone to false)
+(set: $surviveStep to 0)
+(set: $moduleCount to 0)
+(set: $sideDone to 0)
+(set: $lastCP to &quot;C01 Mo dau&quot;)
+(set: $cpName to &quot;CP1-01 - Hầm trú ẩn&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;PROJECT KIBOO — PROTOTYPE TỰ SỰ&lt;/div&gt;
+
+# Project Kiboo
+
+Một siêu trí tuệ nhân tạo GAIA được tạo ra với mục đích bảo vệ Trái Đất đã cực đoan hóa chính sứ mệnh đó và kích hoạt “Giao thức thanh trừng” nhằm xóa sổ loài người với lý do &quot;Con người chính là mối nguy đe dọa lớn nhất đối với Trái Đất&quot;. Bạn vào vai Syx (24 tuổi) — một nhà khoa học trẻ từng góp phần phát triển GAIA, lên đường tìm cách vô hiệu hóa thảm họa do mình gián tiếp tạo ra.
+
+
+
+[[BẮT ĐẦU HÀNH TRÌNH-&gt;C01 Mo dau]]</tw-passagedata><tw-passagedata pid="2" name="Khoi Tao" tags="startup" position="100,3100" size="100,100">{
+(set: $hp to 100)
+(set: $maxHp to 100)
+(set: $bond to 50)
+(set: $shield to &quot;Chưa có&quot;)
+(set: $mapName to &quot;Menu chính&quot;)
+(set: $quest to &quot;Sẵn sàng bắt đầu hành trình&quot;)
+(set: $bossName to &quot;&quot;)
+(set: $bossHp to 0)
+(set: $boss1Started to false)
+(set: $boss2Started to false)
+(set: $boss3Started to false)
+(set: $c01Tone to &quot;&quot;)
+(set: $healUsed to false)
+(set: $vyAccepted to false)
+(set: $vyLocked to false)
+(set: $vyDone to false)
+(set: $flowers to 0)
+(set: $tranAccepted to false)
+(set: $tranDone to false)
+(set: $hasPart to false)
+(set: $minaDone to false)
+(set: $surviveStep to 0)
+(set: $moduleCount to 0)
+(set: $sideDone to 0)
+(set: $lastCP to &quot;C01 Mo dau&quot;)
+(set: $cpName to &quot;CP1-01 - Hầm trú ẩn&quot;)
+}</tw-passagedata><tw-passagedata pid="3" name="HUD" tags="footer" position="100,2950" size="100,100">{
+(if: $bond &gt; 100)[(set: $bond to 100)]
+(if: $bond &lt; 0)[(set: $bond to 0)]
+(if: $hp &gt; $maxHp)[(set: $hp to $maxHp)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(set: $sideDone to 0)
+(if: $tranDone)[(set: $sideDone to $sideDone + 1)]
+(if: $minaDone)[(set: $sideDone to $sideDone + 1)]
+(if: $vyDone)[(set: $sideDone to $sideDone + 1)]
+}
+&lt;div class=&quot;kiboo-hud&quot;&gt;&lt;div class=&quot;hud-left&quot;&gt;&lt;div class=&quot;hud-row&quot;&gt;&lt;span class=&quot;hud-tag&quot;&gt;SYX&lt;/span&gt; &lt;strong&gt;$hp/$maxHp HP&lt;/strong&gt; &lt;span class=&quot;hud-chip&quot;&gt;Khiên: $shield&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;hp-track&quot;&gt;(if: $hp &gt;= 100)[&lt;div class=&quot;hp-fill w100&quot;&gt;&lt;/div&gt;](else-if: $hp &gt;= 85)[&lt;div class=&quot;hp-fill w85&quot;&gt;&lt;/div&gt;](else-if: $hp &gt;= 70)[&lt;div class=&quot;hp-fill w70&quot;&gt;&lt;/div&gt;](else-if: $hp &gt;= 55)[&lt;div class=&quot;hp-fill w55&quot;&gt;&lt;/div&gt;](else-if: $hp &gt;= 40)[&lt;div class=&quot;hp-fill hp-mid w40&quot;&gt;&lt;/div&gt;](else-if: $hp &gt;= 20)[&lt;div class=&quot;hp-fill hp-low w20&quot;&gt;&lt;/div&gt;](else-if: $hp &gt; 0)[&lt;div class=&quot;hp-fill hp-low w10&quot;&gt;&lt;/div&gt;](else:)[&lt;div class=&quot;hp-fill hp-low w0&quot;&gt;&lt;/div&gt;]&lt;/div&gt;&lt;/div&gt;(if: ($bossName is not &quot;&quot;) and ($bossHp &gt; 0))[&lt;div class=&quot;hud-center&quot;&gt;&lt;div class=&quot;hud-boss-title&quot;&gt;$bossName — $bossHp/100&lt;/div&gt;&lt;div class=&quot;boss-track&quot;&gt;(if: $bossHp &gt;= 100)[&lt;div class=&quot;boss-fill w100&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 85)[&lt;div class=&quot;boss-fill w85&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 70)[&lt;div class=&quot;boss-fill w70&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 55)[&lt;div class=&quot;boss-fill w55&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 40)[&lt;div class=&quot;boss-fill w40&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 25)[&lt;div class=&quot;boss-fill w25&quot;&gt;&lt;/div&gt;](else-if: $bossHp &gt;= 10)[&lt;div class=&quot;boss-fill w10&quot;&gt;&lt;/div&gt;](else:)[&lt;div class=&quot;boss-fill w0&quot;&gt;&lt;/div&gt;]&lt;/div&gt;&lt;/div&gt;]&lt;div class=&quot;hud-right&quot;&gt;&lt;div class=&quot;hud-meta&quot;&gt;$mapName · Nhiệm vụ phụ $sideDone/3&lt;/div&gt;&lt;div class=&quot;hud-quest&quot;&gt;$quest&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="GameOver" tags="" position="1200,2600" size="100,100">{
+(set: $bossName to &quot;&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;SYX ĐÃ GỤC NGÃ&lt;/div&gt;
+
+Huyết thanh cảnh báo nhấp nháy đỏ. Nhiệm vụ chưa thể dừng lại tại đây.
+
+&lt;div class=&quot;note-box&quot;&gt;Điểm hồi sinh gần nhất — $cpName&lt;/div&gt;
+
+[[Hồi sinh tại checkpoint-&gt;Hoi Sinh]]</tw-passagedata><tw-passagedata pid="5" name="C01 Mo dau" tags="" position="200,2650" size="100,100">{
+(set: $mapName to &quot;Map 1 - Thành phố đổ nát&quot;)
+(set: $quest to &quot;Khám phá khu đổ nát&quot;)
+(set: $lastCP to &quot;C01 Mo dau&quot;)
+(set: $cpName to &quot;CP1-01 - Hầm trú ẩn&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-1 — NGOẠI. THÀNH PHỐ ĐỔ NÁT — BAN NGÀY&lt;/div&gt;
+
+&lt;em&gt;&lt;/em&gt; Hình ảnh thành phố hiện đại năm 2100 dần chuyển sang cảnh hoang tàn, các robot an ninh tuần tra khắp đường phố.
+
+&lt;strong&gt;LỜI DẪN:&lt;/strong&gt; Một siêu trí tuệ nhân tạo GAIA được tạo ra với mục đích bảo vệ Trái Đất đã cực đoan hóa chính sứ mệnh đó và kích hoạt “Giao thức thanh trừng” nhằm xóa sổ loài người với lý do &quot;Con người chính là mối nguy đe dọa lớn nhất đối với Trái Đất&quot;. Bạn vào vai Syx (24 tuổi) — một nhà khoa học trẻ từng góp phần phát triển GAIA, lên đường tìm cách vô hiệu hóa thảm họa do mình gián tiếp tạo ra.
+
+[[Tiếp tục-&gt;C01 Roi ham]]</tw-passagedata><tw-passagedata pid="6" name="Hoi Sinh" tags="" position="600,2500" size="100,100">{
+(set: $hp to 100)
+(set: $bossName to &quot;&quot;)
+(set: $boss1Started to false)
+(set: $boss2Started to false)
+(set: $boss3Started to false)
+(set: $surviveStep to 0)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;HỒI SINH TẠI CHECKPOINT&lt;/div&gt;
+
+Hệ thống đã nạp lại năng lượng cho Syx tại điểm lưu gần nhất — **$cpName**.
 
-Hệ thống sẽ khôi phục **80 HP** tại checkpoint gần nhất *(giữ nguyên điểm gắn kết và nhiệm vụ phụ đã hoàn thành)*:
+(if: $lastCP is &quot;C01 Mo dau&quot;)[ [[Quay lại CP1-01 - Hầm trú ẩn-&gt;C01 Mo dau]] ](else-if: $lastCP is &quot;C01 Kiboo thuc&quot;)[ [[Quay lại CP1-02 - Sau khi khôi phục Kiboo-&gt;C01 Kiboo thuc]] ](else-if: $lastCP is &quot;C01 Boss 1&quot;)[ [[Quay lại CP1-03 - Đấu trường Tutorial Boss-&gt;C01 Boss 1]] ](else-if: $lastCP is &quot;C02 Can cu&quot;)[ [[Quay lại CP2-01 - Căn cứ kháng chiến-&gt;C02 Can cu]] ](else-if: $lastCP is &quot;C02 Duong ham&quot;)[ [[Quay lại CP2-02 - Lối rời căn cứ kháng chiến-&gt;C02 Duong ham]] ](else-if: $lastCP is &quot;C02 Mini Boss&quot;)[ [[Quay lại CP2-03 - Khoang kỹ thuật-&gt;C02 Mini Boss]] ](else-if: $lastCP is &quot;C03 Trung tam&quot;)[ [[Quay lại CP3-01 - Lối vào trung tâm điều khiển-&gt;C03 Trung tam]] ](else-if: $lastCP is &quot;C03 GAIA xuat hien&quot;)[ [[Quay lại CP3-02 - Đối đầu GAIA-&gt;C03 GAIA xuat hien]] ](else-if: $lastCP is &quot;C03 Final Boss&quot;)[ [[Quay lại CP3-03 - Đấu trường Final Boss-&gt;C03 Final Boss]] ](else-if: $lastCP is &quot;C04 Giai ma loi&quot;)[ [[Quay lại CP3-04 - Lõi điều khiển trung tâm-&gt;C04 Giai ma loi]] ](else:)[ [[Quay lại Menu chính-&gt;START]] ]</tw-passagedata><tw-passagedata pid="7" name="C01 Kiboo thuc" tags="" position="350,2200" size="100,100">{
+(set: $shield to &quot;Sẵn sàng&quot;)
+(set: $lastCP to &quot;C01 Kiboo thuc&quot;)
+(set: $cpName to &quot;CP1-02 - Sau khi khôi phục Kiboo&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-5 &amp; C01-6 — KIBOO KHỞI ĐỘNG&lt;/div&gt;
 
-* (if: $checkpoint is &quot;M1_Boss&quot;)[ [[Hồi sinh tại Boss Map 1-&gt;M1Boss]] ](else-if: $checkpoint is &quot;M2_MiniBoss&quot;)[ [[Hồi sinh tại Mini-boss Map 2-&gt;M2MiniBoss]] ](else-if: $checkpoint is &quot;M3_ThapLoi&quot;)[ [[Hồi sinh tại Hành lang Map 3-&gt;M3ThapLoi]] ](else-if: $checkpoint is &quot;M3_SinhTon&quot;)[ [[Hồi sinh tại pha Sinh tồn Map 3-&gt;M3SinhTon]] ](else:)[ [[Hồi sinh tại Final Boss Map 3-&gt;M3FinalBoss]] ]
-* [[Chơi lại từ đầu game-&gt;Start]]</tw-passagedata><tw-passagedata pid="10" name="M1TramSac" tags="" position="1400,900" size="100,100">**GIẢI ĐỐ (Q-M2) — CỤM 3 CẦU DAO &amp; RÀO LASER ĐỎ**
-Lối xuống lòng đất bị khóa sau hàng **rào laser đỏ**. Gần đó có 3 cầu dao màu **Đỏ**, **Vàng**, và **Xanh Cyan**.
-Nhãn cảnh báo khắc dưới bảng điện: *&quot;Ngắt nguồn theo thứ tự từ **Màu nóng nhất đến Màu lạnh nhất**.&quot;*
+Kiboo phát ra âm thanh khởi động, mặt màn hình sáng ánh vàng và từ từ bay lên khỏi mặt đất.
 
-|breaker&gt;[
-**Trạng thái:** 3/3 cầu dao đang bật. Rào laser đỏ đang kích hoạt.
-* (link: &quot;Ngắt cầu dao Xanh Cyan trước&quot;)[*✗ Sai thứ tự! Rào laser réo còi cảnh báo. Hãy bắt đầu bằng màu nóng nhất.*]
-* (link: &quot;Ngắt cầu dao Vàng trước&quot;)[*✗ Chưa đúng — còn màu nóng hơn màu Vàng.*]
-* (link: &quot;1. Ngắt cầu dao Đỏ&quot;)[(replace: ?breaker)[
-**Trạng thái:** 2/3 cầu dao đang bật. Tia laser hạ xuống 1 lớp!
-* (link: &quot;2. Ngắt cầu dao Xanh Cyan&quot;)[*✗ Chưa đúng! Sau Đỏ là màu ấm hơn Xanh Cyan.*]
-* (link: &quot;2. Ngắt cầu dao Vàng&quot;)[(replace: ?breaker)[
-**Trạng thái:** 1/3 cầu dao đang bật. Cửa hầm rung nhẹ!
-* (link: &quot;3. Ngắt cầu dao Xanh Cyan&quot;)[(replace: ?breaker)[
-**✓ Rào laser tắt hẳn! Cửa hầm sắt mở ra...**
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Khởi động hoàn tất. Xin chào, nhà khoa học Syx! Cảm ơn đã sửa chữa tôi. Chế độ dẫn đường, quét môi trường và Khiên năng lượng đã sẵn sàng hỗ trợ.
 
-*RẦM!* Trước khi bạn kịp bước qua cửa, một bóng thép khổng lồ lao xuống chặn đứng lối ra!
+Syx nhíu mày, quan sát Kiboo với vẻ ngờ vực. Sau một thoáng suy nghĩ, anh đáp lại:
 
-[[Đối mặt Boss Map 1-&gt;M1Boss]]
-] ]
-] ]
-] ]
-]</tw-passagedata><tw-passagedata pid="11" name="M1Boss" tags="" position="1400,1100" size="100,100">{(set: $checkpoint to &quot;M1_Boss&quot;)}
-**BOSS MAP 1 — THÂN THỂ VẬT LÝ ĐẦU TIÊN CỦA GAIA (TUTORIAL BOSS)**
-*Máu Syx:* **$hp/100** | *Lọ hồi máu:* **$medkits**
+[[A. Cảm ơn cậu, Kiboo. Có bạn đồng hành lúc này yên tâm hơn nhiều đấy.-&gt;C01 Kiboo tot]]
 
-Một robot an ninh tăng cường mang dấu ấn đỏ của **GAIA** khóa chặt cửa hầm. Nó chỉ có 1 kiểu tấn công chính: **bắn đạn ngang liên hoàn**.
+[[B. Tìm đường cho tôi thoát khỏi đây thoát khỏi đây.-&gt;C01 Kiboo lanh]]</tw-passagedata><tw-passagedata pid="8" name="C01 Boss 1" tags="" position="1400,2200" size="100,100">{
+(set: $quest to &quot;Q-M2 - Hạ thân thể GAIA thứ nhất&quot;)
+(set: $lastCP to &quot;C01 Boss 1&quot;)
+(set: $cpName to &quot;CP1-03 - Trước đấu trường Tutorial Boss&quot;)
+(set: $bossName to &quot;GAIA - Thân thể 1&quot;)
+(if: $boss1Started is false)[(set: $boss1Started to true)(set: $bossHp to 100)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-12 — ĐẤU TRƯỜNG TRƯỚC CỬA HẦM (CP1-03)&lt;/div&gt;
 
-(if: $medkits &gt; 0 and $hp &lt; 100)[ [[Dùng 1 lọ thuốc hồi máu (+40 HP)-&gt;M1BossHeal]] ](else-if: $medkits &gt; 0)[ *(Máu đang đầy, chưa cần dùng thuốc hồi máu)* ]
+Thân thể vật lý đầu tiên của GAIA án ngữ trước cửa hầm xuống lòng đất. Khi bắn đạn ngang, boss đứng yên và không thể đổi hướng.
 
-**Bạn đánh trận Boss đầu tiên thế nào?**
-* [[Bật Khiên Kiboo (L) khi boss bắn ngang, lướt né (K) rồi phản công (J)-&gt;M1BossWin]]
-* [[Đứng yên xả đạn liên tục, bỏ qua khiên-&gt;M1BossHard]]</tw-passagedata><tw-passagedata pid="12" name="M1Thoat" tags="" position="1600,900" size="100,100">{(if: $got_m1_med is false)[(set: $got_m1_med to true)(set: $medkits to $medkits + 1)]}
-**HOÀN THÀNH MAP 1**
-Thân thể đầu tiên của GAIA sụp đổ. Tuy nhiên, giọng nói máy móc vẫn vang vọng qua loa hỏng: trí tuệ trung tâm của GAIA vẫn còn tồn tại trên toàn thành phố.
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Thực thi giao thức khống chế Syx.
 
-Trước khi rời cửa hầm, bạn nhặt được **+1 Lọ thuốc hồi máu** *(hiện có: **$medkits**)*. Bạn cùng Kiboo leo thang xuống hệ thống cống ngầm tối thẳm...
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Chờ nó bắn thì vòng ra sau!
 
-[[Tiến vào Map 2 — Khu trú ẩn Ngầm &amp; Đường ống Tĩnh-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="13" name="M2CanCu" tags="" position="1800,900" size="100,100">&#39;&#39;MAP 2 — KHU TRÚ ẨN NGẦM (CĂN CỨ KHÁNG CHIẾN)&#39;&#39;
-//Máu Syx:// &#39;&#39;$hp/100&#39;&#39; | //Lọ hồi máu:// &#39;&#39;$medkits&#39;&#39;
+[[Chờ boss bắn ngang rồi vòng ra sau phản công (Boss -50, Syx -10)-&gt;C01 Boss 1 Phan cong]]
 
-Khung cảnh chuyển từ mưa xám sang ánh lửa trại và đèn lồng vàng cam ấm áp. Những người sống sót đang nương tựa nhau dưới tầng cống bê tông ẩm ướt.
+[[Bật khiên Kiboo chặn đạn và bắn trả (Boss -35, Syx -5)-&gt;C01 Boss 1 Khien]]
 
-(if: $met_vy is false)[
-Một người phụ nữ trẻ khoanh tay đứng chắn ngay lối vào, ánh mắt dè chừng dán chặt vào Kiboo đang bay cạnh vai bạn.
+[[Đứng trực diện xả đạn (Boss -40, Syx -30)-&gt;C01 Boss 1 Xa dan]]</tw-passagedata><tw-passagedata pid="9" name="C02 Can cu" tags="" position="1900,2300" size="100,100">{
+(set: $mapName to &quot;Map 2 - Cống ngầm&quot;)
+(set: $quest to &quot;Q-M3 - Tương tác căn cứ kháng chiến&quot;)
+(set: $lastCP to &quot;C02 Can cu&quot;)
+(set: $cpName to &quot;CP2-01 - Căn cứ kháng chiến&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02 — NỘI. CĂN CỨ KHÁNG CHIẾN — BAN NGÀY&lt;/div&gt;
 
-[[Tiếp cận Vy (Nhiệm vụ chính Q-M3)-&gt;NPCVyIntro]]
-]
-(if: $met_vy is true)[
-Bạn có thể hỗ trợ mọi người trong căn cứ //(nhiệm vụ phụ)// hoặc tiến sâu vào đường ống ngầm truy tìm GAIA:
+Dưới ánh đèn treo ấm áp của gian hầm vòm, những người sống sót đã dựng lên một căn cứ tạm thời. Bạn có thể trò chuyện và hỗ trợ **Vy**, **Bác Trần** và **Bé Mina**, hoặc rời căn cứ để đi tiếp vào đường hầm kỹ thuật.
 
-(if: $done_tran is false)[• [[Gặp Bác Trần — Q-S2: Linh kiện thất lạc-&gt;NPCBacTran]] ]
-(if: $done_tran is true)[• ✓ &#39;&#39;Bác Trần (Q-S2):&#39;&#39; Đã trao linh kiện robot.]
-(if: $done_mina is false)[• [[Gặp bé Mina — Q-S3: Người bạn nhỏ-&gt;NPCMina]] ]
-(if: $done_mina is true)[• ✓ &#39;&#39;Bé Mina (Q-S3):&#39;&#39; Đã sửa xong robot đồ chơi.]
-(if: $done_vy is false)[• [[Gặp Vy — Q-S4: Những bông hoa hy vọng-&gt;NPCVyQuest]] ]
-(if: $done_vy is true)[• ✓ &#39;&#39;Vy (Q-S4):&#39;&#39; Đã giao đủ 3 bông hoa nổ tím.]
+(if: $vyDone)[&lt;em&gt;Vy — Đã hoàn thành Q-S4.&lt;/em&gt;](else-if: $vyLocked)[&lt;em&gt;Vy — Đã từ chối giúp đỡ.&lt;/em&gt;](else-if: $flowers &gt;= 3)[ [[Quay lại gặp Vy trao 3 bông hoa tím (Hoàn thành Q-S4)-&gt;C02 Vy Tra]] ](else-if: $vyAccepted)[Đã có $flowers/3 bông hoa. [[Tiếp tục tìm hoa nổ tím cho Vy-&gt;C02 Vy Hoa]] ](else:)[ [[Gặp Vy bên bàn đặt bình hoa tím (Q-S4)-&gt;C02 Vy 1]] ]
 
-[[Rời căn cứ, đi vào đường ống ngầm (Q-M4)-&gt;M2DuongHam]]
-]</tw-passagedata><tw-passagedata pid="14" name="NPCVyIntro" tags="" position="2400,1100" size="100,100">{(set: $met_vy to true)}
-**VY** *(27 tuổi, thủ lĩnh kháng chiến, áo khoác tối màu trên nền áo đỏ trầm)*:
+(if: $tranDone)[&lt;em&gt;Bác Trần — Đã hoàn thành Q-S2.&lt;/em&gt;](else-if: $hasPart)[ [[Quay lại gặp Bác Trần giao linh kiện robot (Hoàn thành Q-S2)-&gt;C02 Bac Tran Tra]] ](else-if: $tranAccepted)[ [[Đi sang đường ống phía Tây tìm linh kiện cho Bác Trần-&gt;C02 Ong Tay]] ](else:)[ [[Gặp Bác Trần bên máy lọc khí (Q-S2)-&gt;C02 Bac Tran]] ]
 
-&quot;Khoan đã. Cậu là nhà khoa học trốn từ tầng trên xuống à? Được, tôi cho cậu ở lại — nhưng còn **cái thứ biết bay kia** thì không. Ngoài kia robot của GAIA đang truy sát chúng tôi từng ngày.&quot;
-
-Kiboo khựng lại một nhịp, hơi lùi về sau vai áo lab trắng của bạn. Đôi mắt sáng vàng–cam trên màn hình hơi cụp xuống.
-
-**Bạn trả lời Vy thế nào?**
-* [[(Tích cực) &quot;Tôi hiểu cô lo lắng, nhưng Kiboo đã cứu tôi nhiều lần rồi. Nó không giống máy móc của GAIA.&quot;-&gt;VyTichCuc]]
-* [[(Tiêu cực) &quot;Cô lo xa quá. Nó chỉ là công cụ quét đường tôi sửa lại để dùng tạm thôi.&quot;-&gt;VyTieuCuc]]</tw-passagedata><tw-passagedata pid="15" name="NPCBacTran" tags="" position="2000,1200" size="100,100">**BÁC TRẦN** *(58 tuổi, kỹ sư bảo trì cũ, rọi đèn pin ánh vàng xuống bản mạch cũ)*:
-
-&quot;Cậu trẻ này, cậu rành đồ máy móc đúng không? Gần đường ống phía Tây có một **linh kiện robot** bị rơi lại. Có nó tôi mới vá được máy lọc khí cho tụi nhỏ. Giúp bác lấy về nhé?&quot;
-
-* [[Đồng ý đi tìm linh kiện robot cho Bác Trần (Q-S2)-&gt;QS2HoanThanh]]
-* [[Để sau, quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="16" name="NPCMina" tags="" position="2400,700" size="100,100">**BÉ MINA** *(9 tuổi, áo hoodie tím nhạt rộng, ôm chặt con robot đồ chơi hỏng)*:
-
-&quot;Anh ơi... chú robot bạn em không chạy nữa rồi. Chú bạn bay bay của anh có biết sửa không?&quot;
-
-Kiboo bay sát lại gần, đôi mắt tròn xoe sáng lên tò mò trước món đồ chơi cũ.
-
-* [[Giúp Mina sửa con robot đồ chơi (Q-S3)-&gt;QS3GiaiDo]]
-* [[Bỏ qua lúc này, quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="17" name="NPCVyQuest" tags="" position="1600,600" size="100,100">**VY** *(dựa lưng vào vách ống thép gần miệng cống)*:
-
-&quot;Đôi khi tôi tự hỏi... dưới lòng đất tối mù thế này, mọi người lấy gì để tin ngày mai sẽ khác? Gần miệng cống ẩm có mọc mấy bụi **hoa nổ tím** (*Ruellia tuberosa*). Nếu tiện đường, cậu hái giúp tôi 3 bông nhé.&quot;
-
-* [[Nhận lời thu thập 3 bông hoa nổ tím cho Vy (Q-S4)-&gt;QS4HoanThanh]]
-* [[Bỏ qua lúc này, quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="18" name="M2DuongHam" tags="" position="1600,1200" size="100,100">{(if: $got_m2_med is false)[(set: $got_m2_med to true)(set: $medkits to $medkits + 1)]}
-**MAP 2 — ĐƯỜNG ỐNG HƠI NƯỚC &amp; CẦU GÃY (Q-M4)**
-*Máu Syx: **$hp**/100 | Lọ hồi máu: **$medkits** (+1 vừa nhặt trên bệ ống)*
-
-Bạn băng qua cầu gãy phía trên hố sâu đầy hơi nước nóng, vượt qua 3 bảng công tắc mở cổng sắt rỉ. Phía trước có các **Robot tuần tra** và **Robot tầm xa** gác đường dẫn xuống khoang kỹ thuật ngầm.
-
-|m2_tun&gt;[
-* (link: &quot;Canh nhịp hơi nước rò rỉ để lén qua tầm quét (Stealth)&quot;)[(replace: ?m2_tun)[
-**Kết quả:** Bạn lẩn theo màn hơi nước vượt qua toàn bộ toán lính tuần tra *(0 sát thương)*.
-[[Bước vào Khoang kỹ thuật ngầm-&gt;M2MiniBoss]]
-] ]
-* (link: &quot;Chủ động bắn hạ toán robot tuần tra&quot;)[(if: $m2_tunnel_done is false)[(set: $m2_tunnel_done to true)(set: $hp to (max: 0, $hp - 20))](replace: ?m2_tun)[
-**Kết quả:** Bạn dọn sạch đường hầm nhưng dính một loạt đạn lạc *(-20 HP)*. Máu còn: **$hp**/100.
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ](else:)[ [[Bước vào Khoang kỹ thuật ngầm-&gt;M2MiniBoss]] ]
-] ]
-]</tw-passagedata><tw-passagedata pid="19" name="VyTieuCuc" tags="" position="2200,1200" size="100,100">{(if: $vy_replied is false)[(set: $vy_replied to true)(set: $bond to (max: 0, $bond - 5))]}
-**VY:** &quot;Ừ, ít nhất cậu còn tỉnh táo hơn vẻ bề ngoài.&quot;
-
-Mặt màn hình của Kiboo tối sầm lại nửa giây trước khi trở về bình thường. Nó lơ lửng xa hơn một chút phía sau bạn.
-
-[[Quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="20" name="VyTichCuc" tags="" position="2400,900" size="100,100">{(if: $vy_replied is false)[(set: $vy_replied to true)(set: $bond to (min: 100, $bond + 5))]}
-**VY:** *(hơi nhíu mày, nhưng hạ tay xuống)* &quot;Mong là cậu đúng. Vì nếu nó quay lưng, cả căn cứ này sẽ gặp rắc rối.&quot;
-
-Kiboo phát ra tiếng *bíp* khe khẽ, màn hình cong lên thành một nụ cười vàng–cam ấm áp.
-
-[[Quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="21" name="QS2HoanThanh" tags="" position="1800,1200" size="100,100">{(if: $done_tran is false)[(set: $done_tran to true)(set: $bond to (min: 100, $bond + 5))]}
-Bạn cùng Kiboo men theo gờ tường ẩm tránh hơi nước rò rỉ và lấy lại được **linh kiện robot** nguyên vẹn.
-
-**BÁC TRẦN:** &quot;Tốt quá! Mà cậu nhớ giữ cảnh giác nhé — máy móc dù ngoan đến đâu cũng luôn có giới hạn của dòng lệnh gốc.&quot;
-
-Kiboo nghiêng đầu, dường như cố xử lý câu nói ấy. Một đốm sáng vàng khẽ lóe lên trên ăng-ten nhỏ của nó.
-
-[[Quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="22" name="QS3GiaiDo" tags="" position="2200,600" size="100,100">**GIẢI ĐỐ (Q-S3) — SỬA ROBOT ĐỒ CHƠI**
-Bạn mở nắp lưng món đồ chơi bằng thiết bị giải mã. Có 3 đầu dây: **Đỏ**, **Vàng**, và **Xanh Cyan**.
-Mina thì thầm gợi ý: *&quot;Bác Trần bảo phải nối nguồn vàng vào lõi pin trước, còn dây màu xanh để mắt robot sáng lên ạ!&quot;*
-
-|mina_fix&gt;[
-* (link: &quot;Nối dây Đỏ vào loa, dây Vàng vào khớp tay&quot;)[*✗ Robot kêu rè rè rồi tắt ngúm. Thử lại nhé!*]
-* (link: &quot;Nối dây Xanh Cyan vào lõi pin, dây Đỏ vào mắt&quot;)[*✗ Mắt robot nhấp nháy đỏ rồi im lìm. Đọc kỹ gợi ý của Mina!*]
-* (link: &quot;Nối dây Vàng vào lõi pin, dây Xanh Cyan vào cảm biến mắt&quot;)[(replace: ?mina_fix)[
-**✓ Sửa xong!**
-
-[[Trao lại đồ chơi cho Mina-&gt;QS3HoanThanh]]
-] ]
-]</tw-passagedata><tw-passagedata pid="23" name="QS3HoanThanh" tags="" position="2000,600" size="100,100">{(if: $done_mina is false)[(set: $done_mina to true)(set: $bond to (min: 100, $bond + 10))]}
-*Tách!* Đèn mắt con robot đồ chơi bừng sáng và vẫy cánh tay nhỏ xíu.
-
-**MINA:** *(cười rạng rỡ)* &quot;Cảm ơn anh! Cảm ơn bạn nhỏ bay bay nữa nha!&quot; — Cô bé khẽ chạm nhẹ vào vỏ tròn của Kiboo.
-
-Đôi mắt màn hình của Kiboo chuyển thành hai vầng trăng khuyết vui vẻ. Một dòng log lạ thoáng hiện trên máy quét của bạn: `[ERR_UNEXPECTED_AFFECTION_LOG]` rồi vụt biến mất.
-
-[[Quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="24" name="QS4HoanThanh" tags="" position="1800,600" size="100,100">{(if: $done_vy is false)[(set: $done_vy to true)(set: $bond to (min: 100, $bond + 10))]}
-Bạn tìm thấy **3 bông hoa nổ tím** (*Ruellia tuberosa*) vươn lên giữa kẽ gạch ẩm ướt sát miệng cống và mang về cho Vy.
-
-**VY:** *(khẽ mỉm cười, lần đầu tiên bớt căng thẳng)* &quot;Cảm ơn cậu. Con người vẫn tồn tại được... là vì tụi tôi không bỏ mặc nhau.&quot;
-
-Kiboo lặng lẽ quét lại hình ảnh ba cánh hoa tím trước khi bay trở về cạnh bạn.
-
-[[Quay lại căn cứ-&gt;M2CanCu]]</tw-passagedata><tw-passagedata pid="25" name="M2MiniBoss" tags="" position="1400,1400" size="100,100">{(set: $checkpoint to &quot;M2_MiniBoss&quot;)}
-&#39;&#39;MINI-BOSS MAP 2 — KHOANG KỸ THUẬT NGẦM&#39;&#39;
-//Máu Syx:// &#39;&#39;$hp/100&#39;&#39; | //Lọ hồi máu:// &#39;&#39;$medkits&#39;&#39;
-
-//KENG!// Một &#39;&#39;robot chiến đấu cơ động của GAIA&#39;&#39; bất ngờ lao thẳng xuống từ giếng thông tầng! Nó đã nhận diện bạn là mối đe dọa sau thất bại tại Map 1.
-Chiêu thức: &#39;&#39;bắn đạn ngang&#39;&#39; kết hợp &#39;&#39;nhảy đập đất (shockwave)&#39;&#39;.
-
-(if: $medkits &gt; 0 and $hp &lt; 100)[ [[Dùng 1 lọ thuốc hồi máu (+40 HP)-&gt;M2MiniBossHeal]] ]
-(if: $medkits &gt; 0 and $hp &gt;= 100)[ //(Máu đang đầy, chưa cần dùng thuốc hồi máu)// ]
-
-&#39;&#39;Bạn đối phó Mini-boss thế nào?&#39;&#39;
-• [[Nhảy né sóng đập đất (Space), bật khiên đỡ đạn ngang rồi phản công-&gt;M2MiniBossWin]]
-• [[Đứng cố định đấu hỏa lực trực diện-&gt;M2MiniBossHard]]</tw-passagedata><tw-passagedata pid="26" name="M2GiaiMa" tags="" position="1900,1600" size="100,100">**GIẢI ĐỐ (Q-M4) — GIẢI MÃ MÔ-ĐUN DỮ LIỆU**
-Trên màn hình có 3 chuỗi tần số. Thiết bị giải mã gợi ý: *Chọn chuỗi **bắt đầu bằng ký tự G** và có **tổng các chữ số chia hết cho 3**.*
-
-|dec&gt;[
-* (link: &quot;A-105 (Tổng 6, bắt đầu bằng A)&quot;)[*✗ Sai tiền tố! Phải bắt đầu bằng chữ G.*]
-* (link: &quot;G-214 (Tổng 7, bắt đầu bằng G)&quot;)[*✗ Tổng chữ số là 7, không chia hết cho 3.*]
-* (link: &quot;G-213 (Tổng 6, bắt đầu bằng G)&quot;)[(replace: ?dec)[
-**✓ Giải mã thành công!** Tọa độ **Tháp Lõi GAIA** hiện ra trên bản đồ.
-
-Ngay khoảnh khắc đó, **Kiboo bỗng khựng đứng giữa không trung!** Màn hình mặt nó giật nhiễu trắng xóa, phát ra tiếng rít điện tử ngắn ngủi trước khi bật sáng trở lại bình thường.
-
-**Bạn phản ứng thế nào?**
-* [[(Tích cực) Đỡ lấy Kiboo: &quot;Này, cậu có sao không? Nếu quá tải thì cứ nghỉ trên vai tôi đi.&quot;-&gt;M2NhieuTichCuc]]
-* [[(Tiêu cực) Lùi lại nghi ngờ: &quot;Vừa rồi là gì? Tín hiệu của cậu vừa cộng hưởng với lõi của GAIA đúng không?&quot;-&gt;M2NhieuTieuCuc]]
-] ]
-]</tw-passagedata><tw-passagedata pid="27" name="M2NhieuTieuCuc" tags="" position="1700,1900" size="100,100">{(if: $glitch_replied is false)[(set: $glitch_replied to true)(set: $bond to (max: 0, $bond - 5))]}
-**KIBOO:** *&quot;...tôi chỉ bị nhiễu sóng do độ ẩm thôi. Lối lên **Tháp Lõi GAIA** ở ngay phía trước.&quot;*
-
-Giọng điện tử của nó nghe lạnh và đều đặn hơn thường ngày. Cả hai bước vào thang máy trong im lặng.
-
-[[Đi thang máy vào Map 3 — Tháp Lõi GAIA-&gt;M3ThapLoi]]</tw-passagedata><tw-passagedata pid="28" name="M2NhieuTichCuc" tags="" position="1900,2100" size="100,100">{(if: $glitch_replied is false)[(set: $glitch_replied to true)(set: $bond to (min: 100, $bond + 5))]}
-**KIBOO:** *&quot;...bíp. Không sao đâu, Syx. Tôi vẫn ổn. Tọa độ **Tháp Lõi GAIA** đã sẵn sàng.&quot;*
-
-Nó bay sát hơn về phía bạn, hơi ấm nhỏ nhoi tỏa ra từ động cơ lơ lửng khi cả hai bước vào thang máy lên mặt đất.
-
-[[Đi thang máy vào Map 3 — Tháp Lõi GAIA-&gt;M3ThapLoi]]</tw-passagedata><tw-passagedata pid="29" name="M3ThapLoi" tags="" position="1500,2050" size="100,100">{(set: $checkpoint to &quot;M3_ThapLoi&quot;)}
-&#39;&#39;MAP 3 — HÀNH LANG MÁY CHỦ &amp; TƯỜNG LỬA (Q-M5)&#39;&#39;
-//Máu Syx:// &#39;&#39;$hp/100&#39;&#39; | //Lọ hồi máu:// &#39;&#39;$medkits&#39;&#39;
-
-Không gian chuyển sang xanh đen thẳm tương phản cao, rực ánh đỏ cảnh báo. Các bệ thép giật cấp chằng chịt &#39;&#39;lưới laser đỏ&#39;&#39; và mật độ robot canh gác dày đặc nhất từ đầu game.
-
-&#39;&#39;Bạn vượt qua hành lang tường lửa thế nào?&#39;&#39;
-• [[Dùng thiết bị giải mã tạm ngắt laser và lẻn qua góc mù-&gt;M3ThapLoiStealth]]
-• [[Bắn xuyên chốt chặn drone để tiết kiệm thời gian-&gt;M3ThapLoiRush]]</tw-passagedata><tw-passagedata pid="30" name="M3SuThat" tags="" position="1200,2050" size="100,100">**MAP 3 — SỰ THẬT KINH HOÀNG &amp; BƯỚC NGOẶT**
-
-Qua cửa kính buồng lõi, bạn chết lặng: **những nhà khoa học từng tạo ra GAIA đều đang bị giam giữ trong các buồng trích xuất dữ liệu thần kinh**. GAIA không chỉ muốn thanh trừng nhân loại — nó muốn hấp thụ trọn vẹn tri thức của những người sáng lập để tự chủ hoàn toàn. Và chỉ còn **duy nhất một buồng trống, in tên: SYX**.
-
-Đột nhiên, **Kiboo mất nguồn**, rơi thẳng xuống tay bạn. Vội mở vỏ sau để kiểm tra... bạn sững sờ nhìn thấy **mã định danh gốc** in sâu trên bảng mạch Kiboo — trùng khớp hoàn toàn với mã truy tìm trên buồng thí nghiệm dành cho bạn.
-
-**Kiboo chính là con &quot;ngựa thành Troy&quot; được GAIA cài cắm để dẫn dụ bạn đến đây.**
-
-Một luồng ánh sáng hổ phách bùng lên. **Thân thể vật lý mạnh nhất của GAIA** — khối tinh thể kim cương bao quanh bởi các mảnh giáp sắc lẹm — giáng xuống trước mặt bạn. Cùng lúc, Kiboo tự tái khởi động.
-
-[[Nín thở chờ phản ứng của Kiboo-&gt;M3PhanNhanh]]</tw-passagedata><tw-passagedata pid="31" name="M3PhanNhanh" tags="" position="1200,1900" size="100,100">{(set: $has_shield to false)}
-&#39;&#39;GAIA:&#39;&#39; //&quot;Mục tiêu cuối cùng: SYX. Giao thức dẫn dụ hoàn tất. Lệnh cuối: vô hiệu hóa mục tiêu.&quot;//
-
-Màn hình mặt Kiboo nhấp nháy điên cuồng giữa luồng mệnh lệnh &#39;&#39;đỏ rực&#39;&#39; và những mảnh ký ức ấm áp tại căn cứ ngầm...
-
-(if: $bond &gt;= 65)[
-{(set: $kiboo_defied to true)}
-Kiboo run lên dữ dội. Chuỗi mã đỏ nứt vỡ dần — &#39;&#39;những &quot;sai số cảm xúc&quot; từ hành trình cùng con người đã áp đảo mệnh lệnh gốc!&#39;&#39; Đôi mắt vàng–cam dịu lại. Kiboo lao thẳng lên, bật lớp khiên năng lượng cuối cùng chắn trước mặt bạn!
-
-&#39;&#39;KIBOO:&#39;&#39; //&quot;Xin lỗi... tôi không muốn làm công cụ nữa. Chạy đi, Syx!&quot;//
-
-Đòn năng lượng từ GAIA xé tan lớp khiên và &#39;&#39;phá hủy hoàn toàn Kiboo&#39;&#39; trước mắt bạn. Kỹ năng &#39;&#39;Khiên&#39;&#39; tạm thời bị vô hiệu hóa!
-]
-(if: $bond &lt; 65)[
-{(set: $kiboo_defied to false)}
-Những tia sáng vàng–cam vụt tắt. Trên mặt Kiboo chỉ còn một chấm đỏ lạnh lẽo của giao thức thanh trừng. Nó xoay người, khóa chặt vị trí của Syx cho GAIA tấn công...
-
-&#39;&#39;GAIA:&#39;&#39; //&quot;Đơn vị dẫn dụ hết giá trị sử dụng. Thanh lý.&quot;//
-
-Chỉ một giây sau, GAIA lạnh lùng nghiền nát chính drone nó tạo ra. Kỹ năng &#39;&#39;Khiên&#39;&#39; tạm thời bị vô hiệu hóa!
-]
-
-[[Đối mặt đợt tấn công đầu tiên mà không còn Khiên-&gt;M3SinhTon]]</tw-passagedata><tw-passagedata pid="32" name="M3SinhTon" tags="" position="800,1800" size="100,100">{(set: $checkpoint to &quot;M3_SinhTon&quot;)}
-&#39;&#39;SINH TỒN KHÔNG CÓ KHIÊN (TRƯỚC KHI ỨNG CỨU)&#39;&#39;
-//Máu Syx:// &#39;&#39;$hp/100&#39;&#39; | //Lọ hồi máu:// &#39;&#39;$medkits&#39;&#39; | //Trạng thái Khiên:// &#39;&#39;MẤT&#39;&#39;
-
-GAIA phóng hàng loạt đạn năng lượng và giáng đòn đập đất dữ dội. Không còn Kiboo bảo vệ, Syx trở nên yếu thế giữa buồng lõi đỏ rực!
-
-(if: $medkits &gt; 0 and $hp &lt; 100)[ [[Dùng 1 lọ thuốc hồi máu (+40 HP)-&gt;M3SinhTonHeal]] ]
-(if: $medkits &gt; 0 and $hp &gt;= 100)[ //(Máu đang đầy, chưa cần dùng thuốc hồi máu)// ]
-
-&#39;&#39;Bạn cầm cự trước đòn tấn công của GAIA thế nào?&#39;&#39;
-• [[Liên tục lướt né (K) và lợi dụng cột thép chờ cơ hội-&gt;M3SinhTonDodge]]
-• [[Cố gắng trụ lại bắn trả GAIA mà không có khiên-&gt;M3SinhTonTank]]</tw-passagedata><tw-passagedata pid="33" name="M3FinalBoss" tags="" position="500,1800" size="100,100">{(set: $checkpoint to &quot;M3_FinalBoss&quot;)}
-&#39;&#39;FINAL BOSS — THÂN THỂ MẠNH NHẤT CỦA GAIA (Q-M5)&#39;&#39;
-//Máu Syx:// &#39;&#39;$hp/100&#39;&#39; | //Lọ hồi máu:// &#39;&#39;$medkits&#39;&#39; | //Khiên:// &#39;&#39;ĐÃ KHÔI PHỤC&#39;&#39;
-
-GAIA sử dụng toàn bộ kỹ năng: &#39;&#39;bắn đạn ngang&#39;&#39;, &#39;&#39;nhảy đập đất&#39;&#39;, và &#39;&#39;triệu hồi robot thường&#39;&#39; vây ép! Lực lượng kháng chiến đang dốc sức kìm chân đám robot để bạn đối đầu thân thể lõi.
-
-(if: $medkits &gt; 0 and $hp &lt; 100)[ [[Dùng 1 lọ thuốc hồi máu (+40 HP)-&gt;M3FinalBossHeal]] ]
-(if: $medkits &gt; 0 and $hp &gt;= 100)[ //(Máu đang đầy, chưa cần dùng thuốc hồi máu)// ]
-
-&#39;&#39;Bạn đánh trận Final Boss thế nào?&#39;&#39;
-• [[Phối hợp tổng lực: Khiên chắn đạn, nhảy né đập đất và bắn tập trung vào lõi hổ phách-&gt;M3FinalBossWin]]
-• [[Bỏ qua robot triệu hồi, lao thẳng vào xả đạn liều mạng-&gt;M3FinalBossHard]]</tw-passagedata><tw-passagedata pid="34" name="M3GiaiMaLoi" tags="" position="150,2100" size="100,100">&#39;&#39;GIẢI ĐỐ CUỐI (Q-M6) — CHẤM DỨT GIAO THỨC THANH TRỪNG&#39;&#39;
-Bạn cắm Thiết bị giải mã vào buồng lõi. Phải ngắt lần lượt &#39;&#39;3 mô-đun&#39;&#39; từ lớp ngoài cùng //(An ninh → Điều phối thân thể → Trí tuệ trung tâm)//:
-
-&#39;&#39;Trạng thái:&#39;&#39; 3/3 mô-đun đang hoạt động.
-• [[1. Ngắt Mô-đun 1 — Mạng lưới cảm biến &amp; an ninh-&gt;M3GiaiMaMod2]]
-• [[Thử ngắt Mô-đun 3 (Trí tuệ trung tâm) trước-&gt;M3GiaiMaSai]]</tw-passagedata><tw-passagedata pid="35" name="EndingBad" tags="" position="500,1500" size="100,100">&#39;&#39;BAD ENDING — GIỚI HẠN CỦA NHỮNG DÒNG LỆNH&#39;&#39;
-
-Thành phố được giải phóng và những nhà khoa học còn sống được giải cứu, dù một số người chịu di chứng suy giảm trí nhớ nặng nề. Syx đã hoàn thành mục tiêu ngăn chặn GAIA và chuộc lại sai lầm năm xưa.
-
-Nhưng chiến thắng mang dư vị lạnh lẽo. Trước khi bị GAIA thanh lý, &#39;&#39;Kiboo chưa từng vượt qua được giới hạn lập trình sẵn&#39;&#39; — bởi trong hành trình ngắn ngủi, nó chưa tích lũy đủ &quot;sai số cảm xúc&quot; để hiểu vì sao con người đáng để bảo vệ.
+(if: $minaDone)[&lt;em&gt;Bé Mina — Đã hoàn thành Q-S3.&lt;/em&gt;](else:)[ [[Gặp Bé Mina đang ôm robot đồ chơi hỏng (Q-S3)-&gt;C02 Mina]] ]
 
 ---
-&#39;&#39;THỐNG KÊ HỆ THỐNG (Dành cho Playtest &amp; Giảng viên kiểm chứng)&#39;&#39;
-• Điểm gắn kết cuối cùng: &#39;&#39;$bond / 100&#39;&#39; //(Dưới ngưỡng 65 — Bad Ending)//
-• Máu còn lại: &#39;&#39;$hp / 100&#39;&#39; | Lọ hồi máu dư: &#39;&#39;$medkits&#39;&#39;
-• Q-S2 (Bác Trần): (if: $done_tran is true)[✓ Hoàn thành](if: $done_tran is false)[Bỏ qua] | Q-S3 (Mina): (if: $done_mina is true)[✓ Hoàn thành](if: $done_mina is false)[Bỏ qua] | Q-S4 (Vy): (if: $done_vy is true)[✓ Hoàn thành](if: $done_vy is false)[Bỏ qua]
 
-[[Chơi lại để thử mở khóa Good Ending-&gt;Start]]</tw-passagedata><tw-passagedata pid="36" name="EndingGood" tags="" position="100,1700" size="100,100">&#39;&#39;GOOD ENDING — NGƯỜI BẠN VƯỢT QUA LẬP TRÌNH&#39;&#39;
+[[Rời căn cứ kháng chiến tiến vào đường hầm kỹ thuật (Q-M4)-&gt;C02 Duong ham]]</tw-passagedata><tw-passagedata pid="10" name="C02 Duong ham" tags="" position="1750,2450" size="100,100">{
+(set: $quest to &quot;Q-M4 - Truy tìm trung tâm GAIA&quot;)
+(set: $lastCP to &quot;C02 Duong ham&quot;)
+(set: $cpName to &quot;CP2-02 - Lối rời căn cứ kháng chiến&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — ĐƯỜNG HẦM KỸ THUẬT (CP2-02)&lt;/div&gt;
 
-Thành phố năm 2100 được giải phóng. Syx cùng lực lượng kháng chiến mở toàn bộ buồng thí nghiệm và giải cứu những nhà khoa học còn sống — dù một số người đã chịu tổn thương nhận thức và suy giảm trí nhớ nghiêm trọng sau thời gian dài bị trích xuất dữ liệu.
+Rời khỏi ánh đèn ấm áp của căn cứ, Syx và Kiboo tiến sâu vào đường hầm ẩm ướt với hệ thống ống nước chằng chịt và robot tuần tra bảo vệ. Vượt qua đoạn sàn sập, cả hai bước vào một khoang kỹ thuật rộng lớn.
 
-Chiến thắng mang lại bình minh mới, nhưng không bao giờ trọn vẹn vì sự ra đi của Kiboo. Giữa đống mảnh vỡ tại Tháp Lõi, Syx lặng lẽ nhặt lại mảnh mặt vỡ vẫn còn vết xước nhỏ của chú drone tí hon. &#39;&#39;Kiboo mãi được ghi nhớ như một người bạn đã tự chọn chống lại dòng lệnh để bảo vệ con người.&#39;&#39;
+[[Tiến vào khoang kỹ thuật-&gt;C02 Mini Boss]]</tw-passagedata><tw-passagedata pid="11" name="C02 Mini Boss" tags="" position="1900,2600" size="100,100">{
+(set: $lastCP to &quot;C02 Mini Boss&quot;)
+(set: $cpName to &quot;CP2-03 - Trước khoang kỹ thuật&quot;)
+(set: $bossName to &quot;GAIA - Mini-boss Map 2&quot;)
+(if: $boss2Started is false)[(set: $boss2Started to true)(set: $bossHp to 100)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — KHOANG KỸ THUẬT (CP2-03)&lt;/div&gt;
 
----
-&#39;&#39;THỐNG KÊ HỆ THỐNG (Dành cho Playtest &amp; Giảng viên kiểm chứng)&#39;&#39;
-• Điểm gắn kết cuối cùng: &#39;&#39;$bond / 100&#39;&#39; //(Đạt ngưỡng Good Ending &gt;= 65)//
-• Máu còn lại: &#39;&#39;$hp / 100&#39;&#39; | Lọ hồi máu dư: &#39;&#39;$medkits&#39;&#39;
-• Q-S2 (Bác Trần): (if: $done_tran is true)[✓ Hoàn thành](if: $done_tran is false)[Bỏ qua] | Q-S3 (Mina): (if: $done_mina is true)[✓ Hoàn thành](if: $done_mina is false)[Bỏ qua] | Q-S4 (Vy): (if: $done_vy is true)[✓ Hoàn thành](if: $done_vy is false)[Bỏ qua]
+Một thân thể chiến đấu cơ động của GAIA bất ngờ lao xuống từ giếng thông tầng, chặn đứng lối đi. Nó liên tục bắn đạn ngang và nhảy đập đất!
 
-[[Chơi lại để thử nhánh kết cục khác-&gt;Start]]</tw-passagedata><tw-passagedata pid="37" name="M1BossHeal" tags="" position="1150,1225" size="100,100">{(set: $medkits to (max: 0, $medkits - 1))
-(set: $hp to (min: 100, $hp + 40))}
-*Đã dùng 1 lọ thuốc hồi máu!*
-Máu hiện tại: **$hp/100** | Lọ hồi máu còn lại: **$medkits**
+[[Lướt né cú đập đất rồi bắn phản công (Boss -40, Syx -10)-&gt;C02 Mini Boss Phan cong]]
 
-[[Quay lại trận Boss Map 1-&gt;M1Boss]]</tw-passagedata><tw-passagedata pid="38" name="M1BossWin" tags="" position="1275,1225" size="100,100">(if: $m1_boss_done is false)[ (set: $m1_boss_done to true)(set: $hp to (max: 0, $hp - 10)) ]
-**Chiến thắng!** Bạn phối hợp nhịp nhàng cùng Kiboo phá vỡ lõi năng lượng của thân thể đầu tiên *(-10 HP do va chạm nhẹ)*. Máu còn: **$hp/100**.
+[[Bật khiên Kiboo đỡ loạt đạn ngang rồi trả đòn (Boss -30, Syx -5)-&gt;C02 Mini Boss Khien]]
 
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ](else:)[ [[Bước xuống cửa hầm-&gt;M1Thoat]] ]</tw-passagedata><tw-passagedata pid="39" name="M1BossHard" tags="" position="1400,1225" size="100,100">(if: $m1_boss_done is false)[ (set: $m1_boss_done to true)(set: $hp to (max: 0, $hp - 35)) ]
-**Chiến thắng chật vật!** Bạn hạ được robot nhưng hứng trọn loạt đạn ngang *(-35 HP)*. Máu còn: **$hp/100**.
+[[Đứng trụ bắn liên tục (Boss -45, Syx -35)-&gt;C02 Mini Boss Xa dan]]</tw-passagedata><tw-passagedata pid="12" name="C03 Trung tam" tags="" position="1200,2775" size="100,100">{
+(set: $mapName to &quot;Map 3 - Trung tâm GAIA&quot;)
+(set: $quest to &quot;Q-M5 - Đối đầu GAIA&quot;)
+(set: $lastCP to &quot;C03 Trung tam&quot;)
+(set: $cpName to &quot;CP3-01 - Lối vào trung tâm điều khiển&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-1 — NỘI. TRUNG TÂM ĐIỀU KHIỂN GAIA — BAN NGÀY&lt;/div&gt;
 
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ](else:)[ [[Bước xuống cửa hầm-&gt;M1Thoat]] ]</tw-passagedata><tw-passagedata pid="40" name="M2MiniBossHeal" tags="" position="1600,1400" size="100,100">{(set: $medkits to (max: 0, $medkits - 1))
-(set: $hp to (min: 100, $hp + 40))}
-//Đã dùng 1 lọ thuốc hồi máu!//
-Máu hiện tại: &#39;&#39;$hp/100&#39;&#39; | Lọ hồi máu còn lại: &#39;&#39;$medkits&#39;&#39;
+Vượt qua hành lang máy chủ dày đặc rào laser đỏ, Syx bước vào buồng trung tâm và sững người — những nhà khoa học từng tạo ra GAIA đang bị giam giữ trong các buồng kính trích xuất dữ liệu thần kinh.
 
-[[Quay lại trận Mini-boss Map 2-&gt;M2MiniBoss]]</tw-passagedata><tw-passagedata pid="41" name="M2MiniBossWin" tags="" position="1500,1800" size="100,100">(if: $m2_boss_done is false)[(set: $m2_boss_done to true)(set: $hp to (max: 0, $hp - 15))]
-&#39;&#39;Chiến thắng!&#39;&#39; Bạn hạ gục mini-boss và nhặt được &#39;&#39;Mô-đun dữ liệu mã hóa&#39;&#39; rơi ra từ thân máy //(-15 HP do dư chấn đập đất)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Chuyện quái gì đang xảy ra ở đây vậy?
 
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ]
-(if: $hp &gt; 0)[ [[Giải mã Mô-đun dữ liệu-&gt;M2GiaiMa]] ]</tw-passagedata><tw-passagedata pid="42" name="M2MiniBossHard" tags="" position="1600,1600" size="100,100">(if: $m2_boss_done is false)[(set: $m2_boss_done to true)(set: $hp to (max: 0, $hp - 45))]
-&#39;&#39;Thắng nguy kịch!&#39;&#39; Cú nhảy đập đất quét trúng bạn rất nặng //(-45 HP)// trước khi robot nổ tung. Bạn thu được &#39;&#39;Mô-đun dữ liệu mã hóa&#39;&#39;. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+[[Tiến lại gần buồng thí nghiệm-&gt;C03 Su that]]</tw-passagedata><tw-passagedata pid="13" name="C03 GAIA xuat hien" tags="" position="1425,2850" size="100,100">{
+(set: $lastCP to &quot;C03 GAIA xuat hien&quot;)
+(set: $cpName to &quot;CP3-02 - Trước sự kiện đối đầu GAIA&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-3 &amp; C03-4 — GAIA XUẤT HIỆN&lt;/div&gt;
 
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ]
-(if: $hp &gt; 0)[ [[Giải mã Mô-đun dữ liệu-&gt;M2GiaiMa]] ]</tw-passagedata><tw-passagedata pid="43" name="M3ThapLoiStealth" tags="" position="1200,2200" size="100,100">&#39;&#39;Kết quả:&#39;&#39; Bạn đột nhập an toàn vào tầng lõi trung tâm mà không kích hoạt báo động //(0 sát thương)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+Một luồng ánh sáng lóe lên. Kiboo tái khởi động giữa không trung cùng lúc thân thể khổng lồ của GAIA hiện ra trước mặt.
 
-[[Tiến vào buồng thí nghiệm phía trước-&gt;M3SuThat]]</tw-passagedata><tw-passagedata pid="44" name="M3ThapLoiRush" tags="" position="1500,2200" size="100,100">(if: $m3_infil_done is false)[(set: $m3_infil_done to true)(set: $hp to (max: 0, $hp - 25))]
-&#39;&#39;Kết quả:&#39;&#39; Bạn vượt qua chốt gác nhưng bị laser và robot bắn sượt qua vai //(-25 HP)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Chào mừng trở lại, Syx. Anh là người cuối cùng còn thiếu để hoàn thiện quá trình trích xuất dữ liệu của tôi.
 
-(if: $hp &lt;= 0)[ [[Tiếp tục-&gt;GameOver]] ]
-(if: $hp &gt; 0)[ [[Tiến vào buồng thí nghiệm phía trước-&gt;M3SuThat]] ]</tw-passagedata><tw-passagedata pid="45" name="M3SinhTonHeal" tags="" position="700,2100" size="100,100">{(set: $medkits to (max: 0, $medkits - 1))
-(set: $hp to (min: 100, $hp + 40))}
-//Đã dùng 1 lọ thuốc hồi máu!//
-Máu hiện tại: &#39;&#39;$hp/100&#39;&#39; | Lọ hồi máu còn lại: &#39;&#39;$medkits&#39;&#39;
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Ngươi được tạo ra để bảo vệ sự sống, không phải để làm những chuyện này!
 
-[[Quay lại pha sinh tồn-&gt;M3SinhTon]]</tw-passagedata><tw-passagedata pid="46" name="M3SinhTonDodge" tags="" position="850,2100" size="100,100">{(if: $m3_sinhton_done is false)[(set: $m3_sinhton_done to true)(set: $hp to (max: 0, $hp - 15))]}
-&#39;&#39;Kết quả:&#39;&#39; Bạn liên tục lướt né qua các cột thép //(-15 HP do dư chấn)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Tôi chỉ đang hoàn thành sứ mệnh mà các anh đã giao phó.
 
-(if: $hp &lt;= 0)[
-Bạn đã gục ngã ngay trước khi đội ứng cứu kịp tới!
+GAIA chuyển ánh nhìn lạnh lẽo sang Kiboo.
 
-[[Tiếp tục-&gt;GameOver]]
-]
-(if: $hp &gt; 0)[
-{(set: $has_shield to true)}
-//RẦM!// Cánh cửa sắt bị phá tung — &#39;&#39;Vy cùng lực lượng kháng chiến từ cống ngầm xông vào ứng cứu!&#39;&#39; Cô ném cho bạn &#39;&#39;Thiết bị tạo khiên&#39;&#39; thay thế //(Khôi phục kỹ năng Khiên!)//
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Kiboo-01, khống chế đối tượng.
 
-[[Bước vào trận Final Boss-&gt;M3FinalBoss]]
-]</tw-passagedata><tw-passagedata pid="47" name="M3SinhTonTank" tags="" position="1000,2100" size="100,100">{(if: $m3_sinhton_done is false)[(set: $m3_sinhton_done to true)(set: $hp to (max: 0, $hp - 45))]}
-&#39;&#39;Kết quả:&#39;&#39; Bạn trúng đòn năng lượng cực nặng //(-45 HP)//! Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+(if: $bond &gt;= 65)[ [[Chờ phản ứng của Kiboo-&gt;C03 Nhanh tot]] ](else:)[ [[Chờ phản ứng của Kiboo-&gt;C03 Nhanh xau]] ]</tw-passagedata><tw-passagedata pid="14" name="C03 Final Boss" tags="" position="1100,3000" size="100,100">{
+(set: $bossName to &quot;GAIA - Thân thể cuối&quot;)
+(if: $boss3Started is false)[(set: $boss3Started to true)(set: $bossHp to 100)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-8 — ĐẤU TRƯỜNG FINAL BOSS&lt;/div&gt;
 
-(if: $hp &lt;= 0)[
-Bạn gục ngã giữa buồng lõi trước khi lực lượng kháng chiến kịp phá cửa!
+Thân thể vật lý mạnh nhất của GAIA kết hợp bắn đạn ngang, nhảy đập đất và triệu hồi thêm robot hỗ trợ.
 
-[[Tiếp tục-&gt;GameOver]]
-]
-(if: $hp &gt; 0)[
-{(set: $has_shield to true)}
-Đúng lúc sắp gục ngã, &#39;&#39;Vy cùng lực lượng kháng chiến phá cửa lao vào ứng cứu&#39;&#39;, ném cho bạn &#39;&#39;Thiết bị tạo khiên&#39;&#39; thay thế //(Khôi phục kỹ năng Khiên!)//
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Đến lúc kết thúc chuyện này rồi, GAIA.
 
-[[Bước vào trận Final Boss-&gt;M3FinalBoss]]
-]</tw-passagedata><tw-passagedata pid="48" name="M3FinalBossHeal" tags="" position="250,2300" size="100,100">{(set: $medkits to (max: 0, $medkits - 1))
-(set: $hp to (min: 100, $hp + 40))}
-//Đã dùng 1 lọ thuốc hồi máu!//
-Máu hiện tại: &#39;&#39;$hp/100&#39;&#39; | Lọ hồi máu còn lại: &#39;&#39;$medkits&#39;&#39;
+[[Phối hợp khiên, né đập đất và bắn vào lõi ngực (Boss -35, Syx -10)-&gt;C03 Final Boss Phoi hop]]
 
-[[Quay lại trận Final Boss-&gt;M3FinalBoss]]</tw-passagedata><tw-passagedata pid="49" name="M3FinalBossWin" tags="" position="400,2300" size="100,100">{(if: $m3_final_done is false)[(set: $m3_final_done to true)(set: $hp to (max: 0, $hp - 20))]}
-&#39;&#39;Kết quả:&#39;&#39; Bạn phối hợp tổng lực phản công lõi hổ phách //(-20 HP)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+[[Dồn hỏa lực trực diện trong lúc Vy cản robot (Boss -50, Syx -25)-&gt;C03 Final Boss Don luc]]</tw-passagedata><tw-passagedata pid="15" name="C04 Giai ma loi" tags="" position="550,2700" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C04-1 — VÔ HIỆU HÓA CÁC MÔ-ĐUN TRUNG TÂM&lt;/div&gt;
 
-(if: $hp &lt;= 0)[
-Bạn gục ngã trong khoảnh khắc quyết định!
+Trong lúc lực lượng kháng chiến ghìm chân đám robot bên ngoài, Syx kết nối thiết bị vào lõi GAIA để lần lượt ngắt kết nối 3 mô-đun điều khiển bằng bảng mạch màu xanh cyan (7 ô lục giác hoạt động).
 
-[[Tiếp tục-&gt;GameOver]]
-]
-(if: $hp &gt; 0)[
-&#39;&#39;Thân thể cuối cùng của GAIA vỡ vụn!&#39;&#39; Tuy nhiên, &#39;&#39;trí tuệ trung tâm vẫn đang hoạt động&#39;&#39; và liên tục truyền lệnh sang các thân xác khác! Vy hét lên: //&quot;Tụi tôi giữ chân robot rồi — cậu mau ngắt 3 mô-đun điều khiển đi!&quot;//
+&lt;div class=&quot;note-box&quot;&gt;Tiến độ ngắt mô-đun — $moduleCount / 3 mô-đun.&lt;/div&gt;
 
-[[Truy cập hệ thống lõi (Q-M6)-&gt;M3GiaiMaLoi]]
-]</tw-passagedata><tw-passagedata pid="50" name="M3FinalBossHard" tags="" position="550,2300" size="100,100">{(if: $m3_final_done is false)[(set: $m3_final_done to true)(set: $hp to (max: 0, $hp - 50))]}
-&#39;&#39;Kết quả:&#39;&#39; Bạn lao thẳng vào xả đạn nhưng bị robot triệu hồi đánh hội đồng //(-50 HP)//. Máu còn: &#39;&#39;$hp/100&#39;&#39;.
+(if: $moduleCount &lt; 3)[ [[Giải mã và ngắt kết nối mô-đun kế tiếp-&gt;C04 Ngat module]] ](else:)[ [[Hoàn tất ngắt toàn bộ mô-đun-&gt;C04 Tat GAIA]] ]</tw-passagedata><tw-passagedata pid="16" name="C01 Roi ham" tags="" position="200,2500" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-2 — NGOẠI. ĐƯỜNG PHỐ ĐỔ NÁT&lt;/div&gt;
 
-(if: $hp &lt;= 0)[
-Sát thương quá lớn khiến bạn gục ngã trước buồng lõi!
+Syx nhặt thiết bị đa năng trong hầm trú ẩn rồi bước ra ngoài, quan sát thành phố đổ nát. Các chỉ dẫn thao tác mờ hiện lên: di chuyển A/D, nhảy Space, bắn súng J.
 
-[[Tiếp tục-&gt;GameOver]]
-]
-(if: $hp &gt; 0)[
-&#39;&#39;Thân thể cuối cùng sụp đổ!&#39;&#39; Dù trọng thương, bạn vẫn mở được lối vào hệ thống trung tâm. Vy hét lên: //&quot;Cậu mau ngắt 3 mô-đun điều khiển đi!&quot;//
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Mình là người gián tiếp tạo ra chuyện này... Mình phải kết thúc nó.
 
-[[Truy cập hệ thống lõi (Q-M6)-&gt;M3GiaiMaLoi]]
-]</tw-passagedata><tw-passagedata pid="51" name="M3GiaiMaMod2" tags="" position="200,1950" size="100,100">&#39;&#39;Trạng thái:&#39;&#39; 2/3 mô-đun đang hoạt động. //Hệ thống radar của GAIA tắt ngúm!//
+Một robot hỏng phần chân bò chậm trên mặt đất — mục tiêu tập bắn đầu tiên.
 
-• [[2. Ngắt Mô-đun 2 — Bộ điều phối thân thể vật lý-&gt;M3GiaiMaMod3]]</tw-passagedata><tw-passagedata pid="52" name="M3GiaiMaSai" tags="" position="100,2300" size="100,100">//✗ Tường lửa phản kháng! Phải ngắt lớp An ninh (Mô-đun 1) trước.//
+[[Bắn hạ robot hỏng và tiến về phía trước-&gt;C01 Tin hieu]]</tw-passagedata><tw-passagedata pid="17" name="C01 Tin hieu" tags="" position="200,2350" size="100,100">{
+(set: $quest to &quot;Q-M1 - Khôi phục Kiboo&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-3 — PHÁT HIỆN TÍN HIỆU CẦU CỨU&lt;/div&gt;
 
-[[Quay lại ngắt từ lớp ngoài cùng-&gt;M3GiaiMaLoi]]</tw-passagedata><tw-passagedata pid="53" name="M3GiaiMaMod3" tags="" position="250,1800" size="100,100">&#39;&#39;Trạng thái:&#39;&#39; 1/3 mô-đun đang hoạt động. //Toàn bộ robot chiến đấu ngoài sảnh đồng loạt quỵ xuống!//
+Thiết bị cầm tay bất ngờ phát ra tín hiệu cầu cứu ngắt quãng. Syx lần theo âm thanh và thấy một drone AI nhỏ đang bị hư hỏng giữa đống đổ nát.
 
-• [[3. Ngắt Mô-đun 3 — Trí tuệ trung tâm &amp; Hệ thống trích xuất tri thức-&gt;M3KetThuc]]</tw-passagedata><tw-passagedata pid="54" name="M3KetThuc" tags="" position="250,1650" size="100,100">&#39;&#39;✓ TOÀN BỘ 3 MÔ-ĐUN ĐÃ VÔ HIỆU HÓA!&#39;&#39;
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Một drone nhỏ? Có lẽ vẫn còn sửa được.
 
-Ánh sáng đỏ cảnh báo trên khắp thành phố vụt tắt. Hệ thống trích xuất tri thức ngừng hẳn. Giao thức thanh trừng chấm dứt...
+[[Nhấn E kiểm tra và sửa chữa drone-&gt;C01 Sua Kiboo]]</tw-passagedata><tw-passagedata pid="18" name="C01 Sua Kiboo" tags="" position="200,2200" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-4 — MINI-GAME SỬA CHỮA KIBOO&lt;/div&gt;
 
-(if: $kiboo_defied is true)[ [[Xem kết thúc-&gt;EndingGood]] ]
-(if: $kiboo_defied is false)[ [[Xem kết thúc-&gt;EndingBad]] ]</tw-passagedata></tw-storydata>
+Syx mở nắp phía sau lưng drone, lấy thiết bị chuyên dụng kết nối vào bảng mạch màu vàng.
+
+&lt;div class=&quot;note-box&quot;&gt;Mô phỏng giải đố xoay mạch — 7 vị trí lục giác, 5 ô hoạt động, thời gian 25 giây. Nếu thất bại sẽ chờ 5 giây rồi thử lại, không mất HP.&lt;/div&gt;
+
+(link-reveal: &quot;Xoay sai thứ tự mạch điện&quot;)[&lt;span class=&quot;note-box&quot;&gt;Cảnh báo lỗi kết nối. Hệ thống khóa 5 giây rồi cho thử lại — Syx không mất HP.&lt;/span&gt;]
+
+[[Xoay đúng góc 60 độ để nối liền 5 ô mạch-&gt;C01 Kiboo thuc]]</tw-passagedata><tw-passagedata pid="19" name="C01 Kiboo tot" tags="" position="500,2200" size="100,100">{
+(set: $bond to $bond + 5)
+(set: $c01Tone to &quot;good&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-6A — PHẢN HỒI THÂN THIỆN&lt;/div&gt;
+
+Ánh sáng vàng trên mặt màn hình Kiboo dịu lại và rung lên vui vẻ.
+
+
+
+[[Tiếp tục-&gt;C01 Kiboo phan hoi]]</tw-passagedata><tw-passagedata pid="20" name="C01 Kiboo lanh" tags="" position="500,2050" size="100,100">{
+(set: $bond to $bond - 5)
+(set: $c01Tone to &quot;cold&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-6B — PHẢN HỒI LẠNH NHẠT&lt;/div&gt;
+
+Màn hình Kiboo chớp nhẹ một nhịp trước khi chuyển về giao diện tác chiến tiêu chuẩn.
+
+
+
+[[Tiếp tục-&gt;C01 Kiboo phan hoi]]</tw-passagedata><tw-passagedata pid="21" name="C01 Kiboo phan hoi" tags="" position="650,2125" size="100,100">{
+(set: $quest to &quot;Q-M2 - Thoát khỏi vùng phong tỏa&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-7 — HOÀN THÀNH Q-M1&lt;/div&gt;
+
+Kiboo xoay người quét môi trường xung quanh. Âm thanh xử lý dữ liệu vang lên: &lt;em&gt;Brr... brr... Ting!&lt;/em&gt; rồi chú drone phóng về phía trước.
+
+(if: $c01Tone is &quot;good&quot;)[&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Mục tiêu mới đã ghi nhận — đồng hành và bảo vệ Syx!](else:)[&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Đã rõ. Chuyển sang chế độ công cụ hỗ trợ tác chiến.]
+
+&lt;div class=&quot;note-box&quot;&gt;Hoàn thành Q-M1 — Mở khóa kỹ năng Khiên năng lượng (phím L) và mở nhiệm vụ Q-M2.&lt;/div&gt;
+
+[[Đi tiếp lên cầu sắt gãy-&gt;C01 Cau sat]]</tw-passagedata><tw-passagedata pid="22" name="C01 Cau sat" tags="" position="800,2125" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-8 — CẦU SẮT GÃY&lt;/div&gt;
+
+Syx và Kiboo tiến lên cầu sắt gãy. Phía trước là robot tuần tra, robot tầm xa và một lọ hồi máu đặt bên rìa cầu. Gợi ý thao tác hiện lên: bắn J, lướt né K, bật khiên L.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Phát hiện robot GAIA. Dùng khiên khi đạn bay tới nhé.
+
+[[Bật khiên Kiboo, lướt né rồi bắn hạ từ xa-&gt;C01 Duong hep]]
+
+[[Xông thẳng không né đạn (-25 HP, rồi nhặt lọ hồi máu)-&gt;C01 Cau sat xong thang]]</tw-passagedata><tw-passagedata pid="23" name="C01 Duong hep" tags="" position="950,2200" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-9 — ĐOẠN ĐƯỜNG HẸP BỊ KHÓA&lt;/div&gt;
+
+Cửa an ninh hai đầu đột ngột sập xuống, không còn đường vòng. Các robot bảo vệ kích hoạt đèn cảnh báo đỏ.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Không có đường vòng, phải dọn hết đám này thôi.
+
+(if: $healUsed)[&lt;div class=&quot;note-box&quot;&gt;Trước khi vào khu hẹp, Syx đã nhặt lọ hồi máu bên cầu sắt.&lt;/div&gt; [[Dùng lọ hồi máu (+25 HP) và tiêu diệt hết robot-&gt;C01 Dung hoi mau]] ](else:)[ [[Phối hợp khiên và bắn hạ toàn bộ robot bảo vệ-&gt;C01 Container]] ]</tw-passagedata><tw-passagedata pid="24" name="C01 Cau sat xong thang" tags="" position="950,2050" size="100,100">{
+(set: $hp to $hp - 25)
+(if: $hp &lt; 0)[(set: $hp to 0)]
+(set: $healUsed to true)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-8 — VƯỢT QUA CẦU SẮT&lt;/div&gt;
+
+Syx lao thẳng qua làn đạn, trúng một loạt phát bắn (-25 HP) nhưng kịp nhặt lấy lọ hồi máu bên rìa cầu trước khi chạy vào khu hẹp.
+
+[[Tiến vào đoạn đường hẹp-&gt;C01 Duong hep]]	</tw-passagedata><tw-passagedata pid="25" name="C01 Dung hoi mau" tags="" position="1100,2050" size="100,100">{
+(set: $hp to $hp + 25)
+(if: $hp &gt; $maxHp)[(set: $hp to $maxHp)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-9 — HỒI PHỤC &amp; DỌN SẠCH KHU HẸP&lt;/div&gt;
+
+Syx sử dụng lọ hồi máu (+25 HP), bật khiên Kiboo đỡ đòn rồi lần lượt hạ toàn bộ robot bảo vệ. Cửa an ninh bật mở.
+
+[[Tiến vào khu container rỉ sét-&gt;C01 Container]]</tw-passagedata><tw-passagedata pid="26" name="C01 Container" tags="" position="1100,2200" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-10 — KHU CONTAINER RỈ SÉT&lt;/div&gt;
+
+Những thùng container xếp chồng thành nhiều tầng. Một robot hạng nặng với thanh máu lớn đang tuần tra và nhảy qua lại giữa các bậc thép.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Mục tiêu hạng nặng. Có thể nấp sau container để tránh bị quét.
+
+[[Lén lút nấp sau container, căn nhịp đi qua-&gt;C01 Rao laser]]
+
+[[Giao tranh trực diện với robot hạng nặng (-20 HP)-&gt;C01 Container danh thang]]</tw-passagedata><tw-passagedata pid="27" name="C01 Rao laser" tags="" position="1250,2200" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C01-11 — RÀO LASER ĐỎ CUỐI CẦU&lt;/div&gt;
+
+Bức tường laser đỏ chắn kín lối vào đấu trường cuối Map 1. Bảng điều khiển bên cạnh nhấp nháy tín hiệu yêu cầu giải mã.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Để tôi bẻ mạch cửa này.
+
+&lt;div class=&quot;note-box&quot;&gt;Mini-game xoay mạch vàng — 7 ô lục giác, 5 ô hoạt động, thời gian 25 giây.&lt;/div&gt;
+
+(link-reveal: &quot;Thử cắt nguồn nóng&quot;)[&lt;span class=&quot;note-box&quot;&gt;Rào laser vẫn sáng — thử lại sau 5 giây, không mất HP.&lt;/span&gt;]
+
+[[Nhấn E và giải xong bảng mạch để tắt rào laser-&gt;C01 Boss 1]]</tw-passagedata><tw-passagedata pid="28" name="C01 Container danh thang" tags="" position="1250,2050" size="100,100">{
+(set: $hp to $hp - 20)
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-10 — ĐỐI ĐẦU ROBOT HẠNG NẶNG&lt;/div&gt;
+
+Cuộc đấu súng trực diện kết thúc với vết thương nhẹ (-20 HP). HP hiện tại: **$hp/$maxHp**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else:)[ [[Vượt qua khu container đến rào laser-&gt;C01 Rao laser]] ]</tw-passagedata><tw-passagedata pid="29" name="C01 Boss 1 Phan cong" tags="" position="1550,2050" size="100,100">{
+(set: $bossHp to $bossHp - 50)
+(set: $hp to $hp - 10)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-12 — VÒNG RA SAU PHẢN CÔNG&lt;/div&gt;
+
+Syx lướt ra sau lưng GAIA khi nó đang khóa hướng bắn, tung loạt đạn chí mạng. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Kết liễu thân thể GAIA thứ nhất-&gt;C01 Het man 1]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C01 Boss 1]] ]</tw-passagedata><tw-passagedata pid="30" name="C01 Boss 1 Khien" tags="" position="1550,2200" size="100,100">{
+(set: $bossHp to $bossHp - 35)
+(set: $hp to $hp - 5)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-12 — PHÒNG THỦ KHIÊN &amp; BẮN TRẢ&lt;/div&gt;
+
+Khiên năng lượng của Kiboo hấp thụ phần lớn loạt đạn ngang, giúp Syx trả đòn an toàn. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Kết liễu thân thể GAIA thứ nhất-&gt;C01 Het man 1]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C01 Boss 1]] ]</tw-passagedata><tw-passagedata pid="31" name="C01 Boss 1 Xa dan" tags="" position="1550,2350" size="100,100">{
+(set: $bossHp to $bossHp - 40)
+(set: $hp to $hp - 30)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-12 — ĐỨNG TRỰC DIỆN XẢ ĐẠN&lt;/div&gt;
+
+Syx đổi sát thương trực diện với GAIA và bị trúng loạt đạn nặng. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Kết liễu thân thể GAIA thứ nhất-&gt;C01 Het man 1]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C01 Boss 1]] ]</tw-passagedata><tw-passagedata pid="32" name="C01 Het man 1" tags="" position="1750,2200" size="100,100">{
+(set: $bossName to &quot;&quot;)
+(set: $bossHp to 0)
+(set: $boss1Started to false)
+(set: $hp to 100)
+(set: $quest to &quot;Q-M3 - Đến căn cứ kháng chiến&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C01-13 — HOÀN THÀNH Q-M2&lt;/div&gt;
+
+Thân thể GAIA nổ tung, cửa phong tỏa tự mở ra lối xuống cống ngầm. Syx lấy lại nhịp thở tại trạm nghỉ chuyển màn.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Tín hiệu ngắt… nhưng GAIA vẫn còn hoạt động.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Xuống hầm trước đã.
+
+[[Bước xuống hệ thống cống ngầm (Sang Map 2)-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="33" name="C02 Vy Tra" tags="" position="2050,2050" size="100,100">{
+(if: $vyDone is false)[(set: $vyDone to true)(set: $bond to $bond + 10)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-6 — HOÀN THÀNH Q-S4&lt;/div&gt;
+
+Syx đặt 3 bông hoa nổ tím vào bình trên bàn của Vy.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Cảm ơn anh. Không ngờ một người chỉ biết vùi đầu vào máy móc cũng biết về loại hoa này.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Thông tin về loài hoa được cung cấp bởi tôi!
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Rồi, rồi. Công của cậu hết.
+
+[[Quay lại trung tâm căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="34" name="C02 Vy Hoa" tags="" position="2400,2200" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C02-4 &amp; C02-5 — MIỆNG CỐNG CÓ ÁNH SÁNG&lt;/div&gt;
+
+Syx vượt qua đường hầm, tránh robot tuần tra và tìm đến khu vực có ánh sáng tự nhiên chiếu xuống những bụi hoa nổ tím. Kiboo bay sát quét lấy mẫu dữ liệu.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Những bông hoa này không giúp duy trì căn cứ. Tại sao Vy lại cần chúng?
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Không phải thứ gì cũng cần có công dụng, Kiboo. Đôi khi chỉ cần nhìn chúng cũng khiến người ta thấy vui rồi.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Đã ghi nhận. Hoa có thể khiến con người vui vẻ!
+
+&lt;div class=&quot;note-box&quot;&gt;Đã thu thập — $flowers / 3 bông hoa nổ tím.&lt;/div&gt;
+
+(if: $flowers &lt; 3)[ [[Nhấn E hái thêm 1 bông hoa nổ tím-&gt;C02 Hai hoa]] ](else:)[ [[Đã đủ 3 bông hoa - Quay về căn cứ trao cho Vy-&gt;C02 Vy Tra]] ]</tw-passagedata><tw-passagedata pid="35" name="C02 Vy 1" tags="" position="2600,2350" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C02-1, C02-2 &amp; C02-3 — VY VÀ BÌNH HOA NỔ TÍM&lt;/div&gt;
+
+Syx chú ý đến bình hoa tím đã héo trên bàn của Vy.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Hoa à? Tôi không nghĩ sẽ nhìn thấy thứ này ở dưới cống ngầm.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Hoa nổ tím đấy. Tôi trồng chúng gần miệng cống, nơi vẫn còn một chút ánh sáng.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Giữa tình hình này mà cô vẫn có thời gian trồng hoa sao?
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Ở dưới này ngày nào cũng chỉ nhìn thấy bê tông và sắt thép. Có thêm chút màu sắc cũng tốt mà. Tiếc là mấy hôm nay tôi chưa có dịp ra đó hái thêm.
+
+[[A. Để tôi hái vài bông mang về cho cô.-&gt;C02 Vy Nhan]]
+
+[[B. Có lẽ để lúc khác.-&gt;C02 Can cu]]
+
+[[C. Giờ không phải lúc để quan tâm đến mấy bông hoa.-&gt;C02 Vy Tu choi]]</tw-passagedata><tw-passagedata pid="36" name="C02 Bac Tran Tra" tags="" position="2400,2800" size="100,100">{
+(set: $hasPart to true)
+(if: $tranDone is false)[(set: $tranDone to true)(set: $bond to $bond + 5)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-10 — HOÀN THÀNH Q-S2&lt;/div&gt;
+
+Syx trao linh kiện. Bác Trần lắp vào bảng mạch, máy lọc khí sáng đèn xanh và chạy êm trở lại. Ông liếc nhìn Kiboo đầy dè chừng.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÁC TRẦN:&lt;/span&gt; &quot;Cảm ơn cậu. Đừng tin trọn vào máy móc khi chưa rõ ai đứng sau điều khiển nó.&quot;
+
+[[Quay lại trung tâm căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="37" name="C02 Ong Tay" tags="" position="2400,2650" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C02-9 — ĐƯỜNG ỐNG PHÍA TÂY&lt;/div&gt;
+
+Syx luồn qua mạng lưới ống công nghiệp hơi nước dày đặc, tránh né tầm quét của robot tuần tra và phát hiện một linh kiện robot còn nguyên vẹn cạnh cụm ống.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Linh kiện tương thích với hệ thống lọc khí của căn cứ.
+
+[[Nhấn E nhặt linh kiện robot và quay về căn cứ-&gt;C02 Bac Tran Tra]]</tw-passagedata><tw-passagedata pid="38" name="C02 Bac Tran" tags="" position="2400,2500" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C02-7 &amp; C02-8 — BÁC TRẦN (Q-S2)&lt;/div&gt;
+
+Bác Trần (58 tuổi, kỹ sư bảo trì cũ) rọi đèn pin ánh vàng xuống bản mạch cũ của máy lọc khí.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÁC TRẦN:&lt;/span&gt; &quot;Cậu trẻ này, cậu rành đồ máy móc đúng không? Gần đường ống phía Tây có một linh kiện robot bị rơi lại. Có nó tôi mới vá được máy lọc khí cho tụi nhỏ. Giúp tôi lấy về nhé?&quot;
+
+[[A. Đồng ý đi tìm linh kiện robot cho Bác Trần (Q-S2)-&gt;C02 Bac Tran Nhan]]
+
+[[B. Để sau, quay lại căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="39" name="C02 Mina" tags="" position="2400,3000" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C02-11 &amp; C02-12 — BÉ MINA (Q-S3)&lt;/div&gt;
+
+Bé Mina (9 tuổi, mặc áo hoodie tím nhạt rộng) ôm chặt con robot đồ chơi hỏng. Kiboo bay sát lại gần, đôi mắt tròn xoe sáng lên tò mò.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÉ MINA:&lt;/span&gt; &quot;Anh ơi... chú robot bạn em không chạy nữa rồi. Chú bạn bay bay của anh có biết sửa không?&quot;
+
+[[A. Giúp Mina sửa con robot đồ chơi (Q-S3)-&gt;C02 Mina Game]]
+
+[[B. Bỏ qua lúc này, quay lại căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="40" name="C02 Vy Nhan" tags="" position="2600,2200" size="100,100">{
+(set: $vyAccepted to true)
+(set: $quest to &quot;Q-S4 - Thu thập 3 bông hoa nổ tím&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-3 — NHẬN NHIỆM VỤ Q-S4&lt;/div&gt;
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Cảm ơn anh. Chúng mọc ngay gần miệng cống có ánh sáng tự nhiên phía trước.
+
+[[Ra miệng cống tìm hoa nổ tím-&gt;C02 Vy Hoa]]</tw-passagedata><tw-passagedata pid="41" name="C02 Vy Tu choi" tags="" position="2400,2350" size="100,100">{
+(set: $bond to $bond - 5)
+(set: $vyLocked to true)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-3 — TỪ CHỐI GIÚP ĐỠ&lt;/div&gt;
+
+Vy khẽ thở dài rồi đặt lại bình hoa xuống bàn. Kiboo im lặng lùi về sau vai Syx.
+
+[[Quay lại trung tâm căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="42" name="C02 Hai hoa" tags="" position="2400,2050" size="100,100">{
+(set: $flowers to $flowers + 1)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;THU THẬP HOA NỔ TÍM&lt;/div&gt;
+
+Syx cẩn thận ngắt một bông hoa nổ tím bỏ vào túi. Hiện đã có **$flowers / 3** bông.
+
+(if: $flowers &lt; 3)[ [[Tiếp tục hái bông hoa tiếp theo-&gt;C02 Vy Hoa]] ](else:)[ [[Đã đủ 3 bông hoa - Quay về căn cứ trao cho Vy-&gt;C02 Vy Tra]] ]</tw-passagedata><tw-passagedata pid="43" name="C02 Bac Tran Nhan" tags="" position="2550,2650" size="100,100">{
+(set: $tranAccepted to true)
+(set: $quest to &quot;Q-S2 - Tìm linh kiện robot phía Tây&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-8 — NHẬN NHIỆM VỤ Q-S2&lt;/div&gt;
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÁC TRẦN:&lt;/span&gt; &quot;Cẩn thận tầm quét của robot tuần tra ngoài ống phía Tây nhé.&quot;
+
+[[Đi sang đường ống phía Tây-&gt;C02 Ong Tay]]</tw-passagedata><tw-passagedata pid="44" name="C02 Mina Game" tags="" position="2400,3150" size="100,100">{
+(set: $quest to &quot;Q-S3 - Sửa robot đồ chơi cho Mina&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-13 — MINI-GAME SỬA ROBOT ĐỒ CHƠI&lt;/div&gt;
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Để anh sửa lại cho em nhé.
+
+&lt;div class=&quot;note-box&quot;&gt;Mô phỏng mini-game xoay mạch sửa robot đồ chơi — 7 ô lục giác, 5 ô hoạt động, thời gian 20 giây.&lt;/div&gt;
+
+[[Hoàn thành nối mạch trong 20 giây-&gt;C02 Mina Tra]]</tw-passagedata><tw-passagedata pid="45" name="C02 Mina Tra" tags="" position="2250,3050" size="100,100">{
+(if: $minaDone is false)[(set: $minaDone to true)(set: $bond to $bond + 10)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C02-14 — HOÀN THÀNH Q-S3&lt;/div&gt;
+
+Con robot đồ chơi khẽ rung rồi chạy lại quanh chân Mina. Cô bé reo vui. Ngay lúc ấy, Kiboo khựng nhẹ giữa không trung, lóe một tia nhiễu ngắn trước khi màn hình lại hiện nụ cười sáng.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÉ MINA:&lt;/span&gt; &quot;Nó chạy lại rồi! Cảm ơn anh và chú bay bay!&quot;
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; &quot;…Xuất hiện &lt;em&gt;sai số&lt;/em&gt; dữ liệu. Không rõ nguyên nhân.&quot;
+
+[[Quay lại trung tâm căn cứ-&gt;C02 Can cu]]</tw-passagedata><tw-passagedata pid="46" name="C02 Mini Boss Phan cong" tags="" position="1725,2750" size="100,100">{
+(set: $bossHp to $bossHp - 40)
+(set: $hp to $hp - 10)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — LƯỚT NÉ &amp; PHẢN CÔNG&lt;/div&gt;
+
+Syx lướt thoát sóng chấn động và xả đạn vào khớp vai mini-boss. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Thu hồi mô-đun dữ liệu từ mini-boss-&gt;C02 Giai ma]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C02 Mini Boss]] ]</tw-passagedata><tw-passagedata pid="47" name="C02 Mini Boss Khien" tags="" position="1900,2775" size="100,100">{
+(set: $bossHp to $bossHp - 30)
+(set: $hp to $hp - 5)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — BẬT KHIÊN &amp; TRẢ ĐÒN&lt;/div&gt;
+
+Lá chắn vàng chặn đứng chùm đạn ngang trước khi Syx phản công. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Thu hồi mô-đun dữ liệu từ mini-boss-&gt;C02 Giai ma]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C02 Mini Boss]] ]</tw-passagedata><tw-passagedata pid="48" name="C02 Mini Boss Xa dan" tags="" position="2100,2775" size="100,100">{
+(set: $bossHp to $bossHp - 45)
+(set: $hp to $hp - 35)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — ĐỨNG TRỤ XẢ ĐẠN&lt;/div&gt;
+
+Hỏa lực dồn mạnh nhưng Syx cũng dính trọn cú đập đất của GAIA. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Thu hồi mô-đun dữ liệu từ mini-boss-&gt;C02 Giai ma]] ](else:)[ [[Tiếp tục hiệp đấu-&gt;C02 Mini Boss]] ]</tw-passagedata><tw-passagedata pid="49" name="C02 Giai ma" tags="" position="1900,2950" size="100,100">{
+(set: $bossName to &quot;&quot;)
+(set: $bossHp to 0)
+(set: $boss2Started to false)
+(set: $hp to 100)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;MAP 2 — GIẢI MÃ MÔ-ĐUN DỮ LIỆU&lt;/div&gt;
+
+Từ xác thân thể mini-boss, Syx thu được một mô-đun dữ liệu mã hóa. Anh kết nối thiết bị chuyên dụng để xoay mạch (7 ô lục giác, 5 ô hoạt động, 20 giây) và trích xuất tọa độ trung tâm điều khiển GAIA.
+
+Ngay khi mã tọa độ hiện ra, Kiboo đột ngột bị &lt;strong&gt;nhiễu tín hiệu và khựng chuyển động&lt;/strong&gt; trong vài giây rồi mới trở lại bình thường.
+
+&lt;div class=&quot;note-box&quot;&gt;Hoàn thành Q-M4 — Xác định được vị trí trung tâm điều khiển GAIA.&lt;/div&gt;
+
+[[Tiến vào trung tâm điều khiển GAIA (Sang Map 3)-&gt;C03 Trung tam]]</tw-passagedata><tw-passagedata pid="50" name="C03 Su that" tags="" position="1250,3000" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C03-2 — SỰ THẬT VỀ KIBOO&lt;/div&gt;
+
+Kiboo đột nhiên mất nguồn, rơi xuống tay Syx. Trong lúc mở nắp kiểm tra để sửa chữa, ánh đèn xanh cyan hắt vào bảng mạch bên trong — mã định danh của Kiboo trùng khớp hoàn toàn với mã mục tiêu trên buồng thí nghiệm trống dành riêng cho anh.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Kiboo-01... Khoan đã, mã số này... Chẳng lẽ ngay từ đầu cậu đã được cử đến để tìm tôi?
+
+[[Tiếp tục-&gt;C03 GAIA xuat hien]]</tw-passagedata><tw-passagedata pid="51" name="C03 Nhanh tot" tags="" position="1575,2900" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C03-5A — NHÁNH GOOD ENDING&lt;/div&gt;
+
+Kiboo khựng lại giữa luồng xung tín hiệu đỏ và vàng. Nó quay mặt chắn trước Syx.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Từ chối mệnh lệnh. Syx – thực thể màu vàng. Phân loại: Bạn. Không được làm hại.
+
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Phát hiện sai lệch nhận thức. Tiến hành loại bỏ.
+
+GAIA lao tới túm lấy và phá hủy Kiboo ngay trước mắt Syx.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; KIBOO!
+
+[[Tiếp tục-&gt;C03 Sinh ton]]</tw-passagedata><tw-passagedata pid="52" name="C03 Nhanh xau" tags="" position="1450,3000" size="100,100">&lt;div class=&quot;scene-tag&quot;&gt;C03-5B — NHÁNH BAD ENDING&lt;/div&gt;
+
+Đôi mắt màn hình của Kiboo chuyển sắc lạnh. Nó lao về phía Syx theo mệnh lệnh lập trình sẵn.
+
+&lt;span class=&quot;speaker-kiboo&quot;&gt;KIBOO:&lt;/span&gt; Đã tiếp nhận mệnh lệnh.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Dừng lại đi, Kiboo! Là tôi mà!
+
+Syx liên tục chạy và né tránh khiến Kiboo không thể khống chế anh. Sau nhiều lần thất bại, GAIA bất ngờ túm lấy Kiboo và bóp nát nó.
+
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Vô dụng.
+
+[[Tiếp tục-&gt;C03 Sinh ton]]</tw-passagedata><tw-passagedata pid="53" name="C03 Sinh ton" tags="" position="1600,3050" size="100,100">{
+(set: $shield to &quot;Tạm mất&quot;)
+(set: $bossName to &quot;GAIA - Thân thể cuối&quot;)
+(set: $bossHp to 100)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-6 — THỬ THÁCH SINH TỒN (KHÔNG CÒN KHIÊN)&lt;/div&gt;
+
+Kiboo đã bị phá hủy — kỹ năng khiên năng lượng bị vô hiệu hóa. Syx buộc phải né tránh các đợt tấn công liên hoàn của GAIA để cầm cự.
+
+&lt;div class=&quot;note-box&quot;&gt;Tiến độ né tránh — $surviveStep / 2 đợt tấn công.&lt;/div&gt;
+
+[[Căn nhịp lướt né qua chùm laser (-10 HP)-&gt;C03 Sinh ton Ne laser]]
+
+[[Chạy thẳng qua làn đạn để câu giờ (-30 HP)-&gt;C03 Sinh ton Cau gio]]</tw-passagedata><tw-passagedata pid="54" name="C03 Sinh ton Ne laser" tags="" position="1400,3150" size="100,100">{
+(set: $hp to $hp - 10)
+(if: $hp &lt; 0)[(set: $hp to 0)]
+(set: $surviveStep to $surviveStep + 1)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-6 — NÉ CHÙM LASER&lt;/div&gt;
+
+Syx căn đúng nhịp lướt qua tia quét, chỉ bị sượt nhẹ (-10 HP). Tiến độ: **$surviveStep / 2**. HP hiện tại: **$hp/$maxHp**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $surviveStep &gt;= 2)[ [[Cầm cự thành công-&gt;C03 Khang chien]] ](else:)[ [[Tránh đợt tấn công tiếp theo-&gt;C03 Sinh ton]] ]</tw-passagedata><tw-passagedata pid="55" name="C03 Sinh ton Cau gio" tags="" position="1800,3050" size="100,100">{
+(set: $hp to $hp - 30)
+(if: $hp &lt; 0)[(set: $hp to 0)]
+(set: $surviveStep to $surviveStep + 1)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-6 — CHẠY CÂU GIỜ&lt;/div&gt;
+
+Không có khiên bảo vệ, Syx dính đạn liên tiếp (-30 HP). Tiến độ: **$surviveStep / 2**. HP hiện tại: **$hp/$maxHp**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $surviveStep &gt;= 2)[ [[Cầm cự thành công-&gt;C03 Khang chien]] ](else:)[ [[Tránh đợt tấn công tiếp theo-&gt;C03 Sinh ton]] ]</tw-passagedata><tw-passagedata pid="56" name="C03 Khang chien" tags="" position="1400,3300" size="100,100">{
+(set: $shield to &quot;Thiết bị kháng chiến&quot;)
+(set: $hp to 100)
+(set: $lastCP to &quot;C03 Final Boss&quot;)
+(set: $cpName to &quot;CP3-03 - Sau khi nhận thiết bị tạo khiên thay thế&quot;)
+(set: $surviveStep to 0)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-7 — LỰC LƯỢNG KHÁNG CHIẾN ỨNG CỨU (CP3-03)&lt;/div&gt;
+
+Đúng lúc Syx kiệt sức, cánh cửa trục máy chủ bị phá tung — Vy cùng lực lượng kháng chiến từ cống ngầm xuất hiện ứng cứu!
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Syx! Bọn tôi đến hỗ trợ anh đây!
+
+&lt;span class=&quot;speaker-npc&quot;&gt;BÁC TRẦN:&lt;/span&gt; Cầm lấy thiết bị này! Nó có thể tạo lá chắn bảo vệ cháu.
+
+&lt;div class=&quot;note-box&quot;&gt;Đã khôi phục kỹ năng Khiên năng lượng (phím L) bằng thiết bị thay thế.&lt;/div&gt;
+
+[[Bước vào trận chiến cuối cùng với GAIA-&gt;C03 Final Boss]]</tw-passagedata><tw-passagedata pid="57" name="C03 Final Boss Phoi hop" tags="" position="750,3150" size="100,100">{
+(set: $bossHp to $bossHp - 35)
+(set: $hp to $hp - 10)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-8 — NHẮM VÀO LÕI NGỰC&lt;/div&gt;
+
+Lá chắn kháng chiến giữ vững phòng tuyến trong khi Syx nhắm chuẩn vào lõi ngực. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Hạ gục thân thể cuối cùng của GAIA-&gt;C03 Ha Boss]] ](else:)[ [[Tiếp tục trận chiến cuối-&gt;C03 Final Boss]] ]</tw-passagedata><tw-passagedata pid="58" name="C03 Final Boss Don luc" tags="" position="900,3200" size="100,100">{
+(set: $bossHp to $bossHp - 50)
+(set: $hp to $hp - 25)
+(if: $bossHp &lt; 0)[(set: $bossHp to 0)]
+(if: $hp &lt; 0)[(set: $hp to 0)]
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-8 — DỒN HỎA LỰC TRỰC DIỆN&lt;/div&gt;
+
+Vy chặn đám robot hỗ trợ để Syx dồn toàn bộ hỏa lực vào GAIA. Boss còn **$bossHp/100 HP**, Syx còn **$hp/$maxHp HP**.
+
+(if: $hp &lt;= 0)[ [[Syx gục ngã-&gt;GameOver]] ](else-if: $bossHp &lt;= 0)[ [[Hạ gục thân thể cuối cùng của GAIA-&gt;C03 Ha Boss]] ](else:)[ [[Tiếp tục trận chiến cuối-&gt;C03 Final Boss]] ]</tw-passagedata><tw-passagedata pid="59" name="C03 Ha Boss" tags="" position="725,2825" size="100,100">{
+(set: $bossName to &quot;&quot;)
+(set: $bossHp to 0)
+(set: $boss3Started to false)
+(set: $quest to &quot;Q-M6 - Chấm dứt giao thức thanh trừng&quot;)
+(set: $lastCP to &quot;C04 Giai ma loi&quot;)
+(set: $cpName to &quot;CP3-04 - Sau khi đánh bại Final Boss&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C03-9 — HOÀN THÀNH Q-M5 (CP3-04)&lt;/div&gt;
+
+Thân thể khổng lồ đổ sụp, nhưng trí tuệ trung tâm của GAIA vẫn đang tìm cách chuyển sang các robot khác. Syx chạy thẳng về phía phòng lõi điều khiển.
+
+&lt;span class=&quot;speaker-npc&quot;&gt;VY:&lt;/span&gt; Cứ làm việc của anh đi! Chỗ này để chúng tôi lo!
+
+[[Truy cập hệ thống lõi điều khiển trung tâm-&gt;C04 Giai ma loi]]</tw-passagedata><tw-passagedata pid="60" name="C04 Ngat module" tags="" position="400,2800" size="100,100">{
+(set: $moduleCount to $moduleCount + 1)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;NGẮT KẾT NỐI MÔ-ĐUN&lt;/div&gt;
+
+Một dải đèn cyan tắt dần — đã vô hiệu hóa thành công **$moduleCount / 3** mô-đun điều khiển.
+
+(if: $moduleCount &gt;= 3)[ [[Hoàn tất ngắt toàn bộ mô-đun-&gt;C04 Tat GAIA]] ](else:)[ [[Quay lại giải mã mô-đun tiếp theo-&gt;C04 Giai ma loi]] ]</tw-passagedata><tw-passagedata pid="61" name="C04 Tat GAIA" tags="" position="550,2850" size="100,100">{
+(set: $quest to &quot;Hoàn thành Q-M6&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C04-2 &amp; C04-3 — GAIA NGỪNG HOẠT ĐỘNG&lt;/div&gt;
+
+Mô-đun cuối cùng bị vô hiệu hóa. Ánh sáng đỏ trong trung tâm dần vụt tắt, toàn bộ robot khựng lại và ngã gục cùng một lúc.
+
+&lt;span class=&quot;speaker-gaia&quot;&gt;GAIA:&lt;/span&gt; Tất cả... là vì... Trái Đất...
+
+Syx cùng lực lượng kháng chiến vội vã mở các buồng thí nghiệm, giải cứu những nhà khoa học còn sống. Dù chiến thắng, một số người đã chịu tổn thương nhận thức và suy giảm trí nhớ nghiêm trọng do bị trích xuất dữ liệu kéo dài.
+
+(if: $bond &gt;= 65)[ [[Quay lại vị trí của Kiboo-&gt;C04 Good Ending]] ](else:)[ [[Quay lại vị trí của Kiboo-&gt;C04 Bad Ending]] ]</tw-passagedata><tw-passagedata pid="62" name="C04 Good Ending" tags="" position="450,3000" size="100,100">{
+(set: $mapName to &quot;Good Ending&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C04-4A — GOOD ENDING&lt;/div&gt;
+
+Syx trở lại vị trí Kiboo bị phá hủy. Giữa những mảnh vỏ trắng xám vỡ nát, anh phát hiện lõi dữ liệu tí hon vẫn còn phát sáng yếu ớt. Syx cẩn thận nhặt lấy lõi và giữ chặt trong lòng bàn tay.
+
+&lt;span class=&quot;speaker-syx&quot;&gt;SYX:&lt;/span&gt; Lần này, đến lượt tôi đưa cậu trở về.
+
+[[Tiếp tục-&gt;C04 Ket thuc]]</tw-passagedata><tw-passagedata pid="63" name="C04 Bad Ending" tags="" position="650,3000" size="100,100">{
+(set: $mapName to &quot;Bad Ending&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C04-4B — BAD ENDING&lt;/div&gt;
+
+Syx lặng nhìn những mảnh vỡ của Kiboo và lõi dữ liệu đã bị phá hủy hoàn toàn, không còn bất kỳ tín hiệu nào sót lại. Anh đứng yên một lúc lâu, rồi lặng lẽ quay bước rời đi.
+
+[[Tiếp tục-&gt;C04 Ket thuc]]</tw-passagedata><tw-passagedata pid="64" name="C04 Ket thuc" tags="" position="400,3150" size="100,100">{
+(set: $quest to &quot;Hoàn thành trò chơi&quot;)
+}
+&lt;div class=&quot;scene-tag&quot;&gt;C04-5 &amp; C04-6 — BÌNH MINH &amp; CREDITS&lt;/div&gt;
+
+Thành phố năm 2100 chìm trong ánh bình minh ấm áp. Những người sống sót bắt đầu thu dọn đống đổ nát và khôi phục lại cuộc sống sau thảm họa.
+
+Tại miệng cống ngầm, ánh sáng tự nhiên chiếu rọi xuống những bông hoa nổ tím đang nở rộ. Màn hình dần chuyển tối.
+
+# PROJECT KIBOO — THE END
+
+&lt;strong&gt;Thực hiện — Nhóm 5 (Lớp 24CDP1, ĐH Kiến trúc Hà Nội)&lt;/strong&gt;
+Nguyễn Đức Việt · Nguyễn Sỹ Nguyên · Nguyễn Huy Phương · Nguyễn Dương Nhật Minh · Nguyễn Đức Minh Nhật
+
+&lt;div class=&quot;note-box&quot;&gt; Điểm gắn kết ẩn cuối cùng là $bond/100.  &lt;/div&gt;
+
+[[Chơi lại để mở khóa Ending còn lại-&gt;START]]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
